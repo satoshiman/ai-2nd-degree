@@ -46,6 +46,7 @@ ai-2nd-degree/
    - Đếm số file `.md` hiện có trong folder → suy ra số thứ tự file mới.
 3. Tạo file theo format tên ở trên.
 4. **Nếu thiếu thông tin** (tên môn, tên buổi học, ngày học, nội dung...) → **hỏi lại người dùng** trước khi tạo, không tự suy đoán.
+5. **Tạo file đầu buổi**: khi người dùng yêu cầu tạo file kèm tiêu đề buổi học mà chưa gửi nội dung → chỉ tạo file gồm frontmatter + heading H1 tiêu đề, **không** tự viết nội dung buổi học. Nội dung bổ sung dần khi người dùng gửi tài liệu/ghi chú.
 
 ## Quy ước nội dung
 
@@ -93,6 +94,7 @@ Các field tùy chọn khác: `seoTitle`, `image`, `imageAlt`, `author`, `dateMo
 - Ảnh dùng chung cho repo đặt trong `assets/` ở root; đặt tên file mô tả nội dung (vd `image-classification-cat.png`), không để `image.png`.
 - Mỗi ảnh có alt text tiếng Việt mô tả nội dung + caption nguồn/tác giả/license bên dưới (nếu lấy từ nguồn ngoài — ưu tiên Wikimedia Commons license tự do).
 - Có thể dùng URL ngoài trực tiếp cho ảnh Wikimedia Commons; ảnh do người dùng cung cấp thì lưu vào `assets/` rồi link relative.
+- Khi người dùng gửi **ảnh chụp màn hình (screenshot)**: đọc ảnh, trích xuất dữ liệu/nội dung trong ảnh và đưa vào ghi chú dạng text (bảng, code, công thức...). **Không** lưu hay nhúng ảnh screenshot vào `assets/` hoặc file `.md` trừ khi người dùng yêu cầu.
 
 ### Callout
 
