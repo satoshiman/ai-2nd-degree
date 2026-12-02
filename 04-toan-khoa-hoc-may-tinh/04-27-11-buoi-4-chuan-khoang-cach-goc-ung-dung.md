@@ -538,7 +538,75 @@ knn_idx = np.argsort(d2, axis=1)[:, :k]   # k láng giềng gần nhất của m
 - **Phân loại ảnh với k-NN**: `train()` $O(1)$, `predict()` $O(ND)$, ngược với điều thực tế cần; $k$ và hàm khoảng cách là hyperparameter, chọn trên validation set.
 - **Dictionary learning**: học từ điển overcomplete + mã thưa, tối ưu luân phiên sparse coding (LASSO / OMP) và dictionary update (K-SVD); cùng khung $\mathbf{x} \approx \mathbf{W}\mathbf{z}$ với PCA và K-means.
 
-## Tự kiểm tra
+## Ôn tập
+
+Phần này gom lại những ý cần **nhớ lâu** của buổi 4 - đọc nhanh trước khi thi rồi tự kiểm bằng flashcard, bài điền khuyết và quiz bên dưới.
+
+Ba câu chốt buổi: ==chuẩn = 3 tiên đề (thuần nhất, tam giác, xác định dương) áp dụng cho mọi đối tượng==; ==khoảng cách sinh từ chuẩn tự động là metric, ngược lại thì không==; và ==k-NN sống bằng khoảng cách: train O(1), predict O(ND), phải scale đặc trưng==.
+
+### Flashcards: khái niệm cốt lõi
+
+```flashcard
+[
+  {"front": "Ba tiên đề của chuẩn trên không gian vector tổng quát $V$?", "back": "**Tuyệt đối thuần nhất** $\\|\\lambda\\mathbf{x}\\| = |\\lambda|\\,\\|\\mathbf{x}\\|$; **bất đẳng thức tam giác** $\\|\\mathbf{x} + \\mathbf{y}\\| \\leq \\|\\mathbf{x}\\| + \\|\\mathbf{y}\\|$; **xác định dương** $\\|\\mathbf{x}\\| \\geq 0$ và $= 0 \\iff \\mathbf{x} = \\theta$. Áp dụng cho vector, ma trận, hàm số, dãy số."},
+  {"front": "Viết công thức $L_1$, $L_2$, $L_p$, $L_\\infty$.", "back": "$\\|\\mathbf{x}\\|_1 = \\sum_i |x_i|$; $\\|\\mathbf{x}\\|_2 = \\sqrt{\\sum_i x_i^2} = \\sqrt{\\mathbf{x}^{\\mathsf{T}}\\mathbf{x}}$; $\\|\\mathbf{x}\\|_p = \\left(\\sum_i |x_i|^p\\right)^{1/p}$ với $p \\geq 1$; $\\|\\mathbf{x}\\|_\\infty = \\max_i |x_i|$. Không chỉ số → ngầm hiểu $L_2$."},
+  {"front": "Quy trình kiểm tra nhanh một hàm có phải chuẩn?", "back": "Thử từ rẻ đến đắt: (1) $f(\\theta) = 0$? (2) $f(2\\mathbf{x}) = 2f(\\mathbf{x})$? (3) có $\\mathbf{x} \\neq \\theta$ mà $f(\\mathbf{x}) = 0$? (4) bất đẳng thức tam giác thử cặp $\\mathbf{e}_1, \\mathbf{e}_2$. Bẫy kinh điển: bình phương không căn, hằng số cộng thêm, bỏ sót tọa độ."},
+  {"front": "Ba tiên đề của metric? Khác chuẩn ở đâu?", "back": "**Xác định dương**, **đối xứng** $d(\\mathbf{x}, \\mathbf{y}) = d(\\mathbf{y}, \\mathbf{x})$, **bất đẳng thức tam giác**. Metric không đòi tính thuần nhất - khoảng cách sinh từ chuẩn tự động là metric nhưng **ngược lại không** (vd metric rời rạc)."},
+  {"front": "Vì sao phạt $L_1$ sinh nghiệm thưa?", "back": "Unit ball của $L_1$ là **hình thoi có đỉnh nhọn trên các trục tọa độ** - đường mức hàm loss dễ chạm đúng đỉnh, nơi một tọa độ bằng 0 → LASSO ép weight về đúng 0. $L_2$ (hình tròn) chỉ làm weights nhỏ, hiếm khi bằng 0."},
+  {"front": "Đổi tích trong $\\mathbf{x}^{\\mathsf{T}}\\mathbf{A}\\mathbf{y}$ thì khoảng cách đổi thế nào?", "back": "$d(\\mathbf{x}, \\mathbf{y}) = \\sqrt{(\\mathbf{x} - \\mathbf{y})^{\\mathsf{T}}\\mathbf{A}(\\mathbf{x} - \\mathbf{y})}$ - 'cùng khoảng cách' thành **ellipse nghiêng** theo vector riêng của $\\mathbf{A}$. $\\mathbf{A} = \\mathbf{\\Sigma}^{-1}$ → khoảng cách **Mahalanobis**."},
+  {"front": "Bốn bước của k-NN?", "back": "(1) Nhận điểm mới $\\mathbf{x}$; (2) tính khoảng cách tới **mọi** điểm train; (3) xếp tăng dần, chọn $k$ đầu bảng; (4) tổng hợp nhãn: **bỏ phiếu đa số** (phân loại) hoặc **lấy trung bình** (hồi quy)."},
+  {"front": "Hai hyperparameter của k-NN và cách chọn?", "back": "**Hàm khoảng cách** ($L_1$, $L_2$...) và **số láng giềng $k$**. Chọn trên **validation set** - train set thì $k = 1$ luôn 100%, test set thì phạm quy. $k$ nhỏ → overfit nhiễu; $k$ lớn → underfit."},
+  {"front": "Độ phức tạp của k-NN? Vì sao đó là vấn đề?", "back": "`train()` $O(1)$ (chỉ ghi nhớ), `predict()` $O(N \\cdot D)$ mỗi mẫu test - **ngược điều thực tế cần** (predict phải nhanh). Dữ liệu lớn cần KD-tree/LSH/FAISS hoặc mô hình parametric (train lâu, predict $O(1)$)."},
+  {"front": "Dictionary learning khác cơ sở/PCA ở điểm gì?", "back": "Từ điển $\\mathbf{W}$ **học từ dữ liệu**, cho phép $K > D$ (overcomplete), atom không cần độc lập; vì vô số biểu diễn nên chọn cách **thưa** - $\\min_{\\mathbf{W},\\mathbf{Z}} \\|\\mathbf{X} - \\mathbf{W}\\mathbf{Z}\\|_F^2 + \\lambda\\sum_n \\|\\mathbf{z}_n\\|_1$, giải luân phiên sparse coding + dictionary update."},
+  {"front": "Vì sao phải ràng buộc $\\|\\mathbf{w}_k\\|_2 = 1$ cho mỗi atom?", "back": "Chặn **lỗ hổng tỉ lệ**: nhân atom lên $c$ lần, chia hệ số cho $c$ thì sai số tái dựng không đổi nhưng phạt $L_1$ giảm vô hạn."},
+  {"front": "K-means là trường hợp biên của dictionary learning thế nào?", "back": "Ép mỗi $\\mathbf{z}_n$ thành **one-hot** - mỗi điểm xấp xỉ bởi đúng 1 atom (centroid gần nhất). Cùng khung $\\mathbf{x} \\approx \\mathbf{W}\\mathbf{z}$: PCA ép trực chuẩn (mã dày), K-means ép one-hot, dictionary learning ép thưa."}
+]
+```
+
+### Điền khuyết: đọc lại bản tóm tắt
+
+Nhấn vào từng ô trống để lật đáp án, hoặc "Reveal all" để hiện tất cả.
+
+```cloze
+Chuẩn trên không gian vector tổng quát thỏa 3 tiên đề: {{c1::tuyệt đối thuần nhất}} ($\|\lambda\mathbf{x}\| = |\lambda|\,\|\mathbf{x}\|$), {{c2::bất đẳng thức tam giác}}, {{c3::xác định dương}}. Viết $\|\mathbf{x}\|$ không chỉ số thì ngầm hiểu {{c4::L2}}; $L_p$ với $p < 1$ {{c5::không}} là chuẩn vì vi phạm bất đẳng thức tam giác.
+```
+
+```cloze
+Khoảng cách = chuẩn của {{c1::hiệu}} hai đối tượng. Metric chỉ cần 3 tiên đề: xác định dương, {{c2::đối xứng}}, {{c3::tam giác}} - và {{c4::không}} bắt buộc sinh từ chuẩn (vd metric rời rạc). Bình phương khoảng cách $(x - y)^2$ {{c5::không}} phải metric - chỉ dùng được để {{c6::xếp hạng}}.
+```
+
+```cloze
+k-NN dự đoán bằng {{c1::bỏ phiếu đa số}} (phân loại) hoặc {{c2::trung bình}} (hồi quy) của $k$ láng giềng gần nhất. Hai hyperparameter: {{c3::hàm khoảng cách}} và {{c4::k}}, chọn trên {{c5::validation}} set. `train()` chỉ ghi nhớ nên $O(1)$; `predict()` $O(N \cdot D)$ - {{c6::ngược}} điều thực tế cần.
+```
+
+```cloze
+Dictionary learning học từ điển {{c1::overcomplete}} ($K > D$) từ chính dữ liệu, mỗi điểm biểu diễn bằng {{c2::vài}} atom (mã {{c3::thưa}}). Tối ưu luân phiên: {{c4::sparse coding}} (giữ $\mathbf{W}$, LASSO/OMP) và {{c5::dictionary update}} (giữ $\mathbf{Z}$, K-SVD). Cùng khung $\mathbf{x} \approx \mathbf{W}\mathbf{z}$ với {{c6::PCA}} và K-means.
+```
+
+### Mẫu giải nhanh theo dạng đề
+
+```tabs
+[
+  {"label": "Hàm có phải chuẩn?", "content": "**Dạng**: chứng minh/bác bỏ $f$ là chuẩn trên $\\mathbb{R}^2$.\n\nThử theo thứ tự rẻ → đắt:\n\n1. $f(\\theta)$: khác 0 (có hằng số cộng) → **không**.\n2. $f(2\\mathbf{x}) = 2f(\\mathbf{x})$? Có bình phương không căn → **không**.\n3. Tìm $\\mathbf{x} \\neq \\theta$ mà $f(\\mathbf{x}) = 0$ (vd $|x_1|$ với $(0, 1)$) → **không**.\n4. Tam giác: thử cặp $\\mathbf{e}_1, \\mathbf{e}_2$.\n\nTổng/max/căn-tổng-bình-phương của $|x_i|$ thường thỏa."},
+  {"label": "Hàm có phải metric?", "content": "**Dạng**: $d(\\mathbf{x}, \\mathbf{y})$ có phải khoảng cách hợp lệ?\n\n- Dạng $\\|\\mathbf{x} - \\mathbf{y}\\|$ với $\\|\\cdot\\|$ là chuẩn → **tự động metric**, không cần chứng minh lại.\n- Có thể âm hoặc không đối xứng (vd $\\|\\mathbf{x}\\| - \\|\\mathbf{y}\\|$) → trượt ngay.\n- **Bình phương khoảng cách** $(x - y)^2$ vi phạm tam giác → không phải metric.\n- Cosine distance $1 - \\cos\\omega$ cũng không phải metric (xếp hạng vẫn tốt)."},
+  {"label": "Khoảng cách theo xᵀAy", "content": "**Dạng**: tính $d$ theo tích trong $\\mathbf{x}^{\\mathsf{T}}\\mathbf{A}\\mathbf{y}$.\n\n1. Kiểm $\\mathbf{A}$ đối xứng + xác định dương (Sylvester).\n2. Tính $\\mathbf{u} = \\mathbf{x} - \\mathbf{y}$ **trước** - không khai triển 3 tích vô hướng.\n3. $d^2 = \\mathbf{u}^{\\mathsf{T}}(\\mathbf{A}\\mathbf{u})$; $d = \\sqrt{d^2}$.\n\nMa trận đường chéo $\\text{diag}(a_i)$: $d^2 = \\sum_i a_i u_i^2$ - không cần nhân ma trận.\n\nTự kiểm: $d^2$ phải **dương**."},
+  {"label": "k-NN tính tay", "content": "**Dạng**: cho bảng điểm + nhãn, dự đoán bằng $k$-NN.\n\n1. Tính $d(\\mathbf{x}, \\mathbf{z}_i) = \\|\\mathbf{x} - \\mathbf{z}_i\\|$ tới mọi điểm train - **so $d^2$ khỏi lấy căn**.\n2. Xếp tăng dần, lấy $k$ đầu.\n3. Phân loại: bỏ phiếu đa số; hồi quy: trung bình $y_i$.\n\nNhớ: chọn $k$ lẻ cho bài 2 lớp; đổi $k$ có thể **đổi kết quả**."}
+]
+```
+
+### Checklist tự chấm trước khi thi
+
+- [ ] Viết được 3 tiên đề chuẩn và 3 tiên đề metric; nêu được ví dụ hàm vi phạm từng tiên đề
+- [ ] Tính được $L_1$, $L_2$, $L_\infty$, $L_p$ và tự kiểm bằng $\|\mathbf{x}\|_\infty \leq \|\mathbf{x}\|_2 \leq \|\mathbf{x}\|_1$
+- [ ] Chứng minh/bác bỏ được một hàm có phải chuẩn/metric theo quy trình thử từng tiên đề
+- [ ] Tính được khoảng cách theo tích trong $\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{y}$ (tính hiệu trước)
+- [ ] Giải thích được vì sao $L_1$ cho nghiệm thưa (đỉnh hình thoi) và vai trò của $\mathbf{\Sigma}^{-1}$ trong Mahalanobis
+- [ ] Nêu được 4 bước k-NN, 2 hyperparameter, độ phức tạp train/predict và vì sao phải scale đặc trưng
+- [ ] Viết được bài toán dictionary learning $\min \|\mathbf{X} - \mathbf{W}\mathbf{Z}\|_F^2 + \lambda \sum \|\mathbf{z}_n\|_1$ và giải thích ràng buộc $\|\mathbf{w}_k\| = 1$
+- [ ] Xếp được PCA / K-means / dictionary learning vào cùng khung $\mathbf{x} \approx \mathbf{W}\mathbf{z}$
+- [ ] Làm hết các câu quiz bên dưới mà không xem đáp án
+
+### Câu hỏi ôn tập
 
 ```quiz
 {

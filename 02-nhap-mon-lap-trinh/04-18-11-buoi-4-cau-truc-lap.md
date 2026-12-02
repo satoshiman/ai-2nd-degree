@@ -615,7 +615,78 @@ Lan 2:
  Diem nguoi 1.5 Diem may 0.5
 ```
 
-## Câu hỏi ôn tập
+## Tổng kết
+
+- Cấu trúc lặp dùng để thực hiện lặp lại một khối lệnh khi điều kiện thỏa mãn - phải xác định kỹ điều kiện để tránh lặp vô hạn.
+- `for (start; stop; step)`: `start` khởi tạo biến điều khiển, `stop` kiểm tra sau mỗi lần lặp, `step` cập nhật biến điều khiển - `start`/`step` có thể bỏ trống.
+- `while (condition)`: kiểm tra **trước** mỗi lần lặp, thân có thể chạy 0 lần - tương đương `for (; condition;)`.
+- `do { } while (condition)`: kiểm tra **sau** mỗi lần lặp, thân luôn chạy ít nhất 1 lần - hợp bài toán nhập lại cho tới khi hợp lệ; nhớ `;` cuối `while`.
+- `break` chấm dứt hoàn toàn cấu trúc lặp; `continue` bỏ qua phần còn lại của bước lặp hiện tại và sang bước tiếp theo.
+- Kỹ thuật hay dùng: **tích lũy** (`S += i`, `T *= i`), **cờ** (`bool nguyenTo`), **vét cạn** bằng vòng lặp lồng nhau, chú ý `long long` khi tích lũy lớn và `1.0 / mau` để chia thực.
+
+## Ôn tập
+
+Phần này gom lại những ý cần **nhớ lâu** của buổi 4 - đọc nhanh trước khi thi rồi tự kiểm bằng flashcard, bài điền khuyết và quiz bên dưới.
+
+Ba câu chốt buổi: ==for khi biết trước số lần lặp, do-while khi thân bắt buộc chạy ít nhất 1 lần==; ==while/for kiểm tra trước nên thân có thể chạy 0 lần==; và ==break dừng hẳn vòng lặp, continue chỉ bỏ qua bước hiện tại==.
+
+### Flashcards: khái niệm cốt lõi
+
+```flashcard
+[
+  {"front": "Ba thành phần `start; stop; step` của `for` làm gì và chạy theo thứ tự nào?", "back": "`start` khởi tạo biến điều khiển (chạy đúng **1 lần**); `stop` là điều kiện kiểm tra **trước** mỗi lần lặp; `step` cập nhật biến điều khiển **sau** mỗi thân. `start` và `step` được phép bỏ trống - hai dấu `;` vẫn bắt buộc."},
+  {"front": "`while (condition)` tương đương `for` viết thế nào?", "back": "`for (; condition;)` - chỉ kiểm tra điều kiện trước mỗi lần lặp, cập nhật (nếu cần) tự viết trong thân."},
+  {"front": "Khác biệt cốt lõi giữa `while` và `do-while`?", "back": "`while` kiểm tra **trước** → thân có thể chạy 0 lần; `do-while` kiểm tra **sau** → thân **luôn chạy ít nhất 1 lần**. Nhớ `;` sau `while (condition)` ở `do-while`."},
+  {"front": "Khi nào chọn `do-while`?", "back": "Khi thân vòng lặp **bắt buộc chạy trước** rồi mới quyết định lặp lại - kinh điển là **nhập lại cho tới khi hợp lệ** và **menu chương trình**."},
+  {"front": "`break` vs `continue` khác nhau thế nào?", "back": "`break` **kết thúc hẳn** vòng lặp, nhảy ra lệnh sau nó; `continue` chỉ **bỏ qua phần còn lại của bước hiện tại**, vòng lặp vẫn chạy tiếp."},
+  {"front": "Vì sao `continue` trong `while`/`do-while` dễ gây lặp vô hạn?", "back": "`continue` nhảy thẳng về chỗ kiểm tra điều kiện - nếu lệnh cập nhật biến điều khiển nằm **sau** `continue` thì biến không bao giờ đổi. Với `for` an toàn hơn vì `step` vẫn được chạy."},
+  {"front": "Kỹ thuật tích lũy là gì? Khởi tạo giá trị đầu ra sao?", "back": "Biến kết quả khởi tạo **phần tử trung hòa** trước vòng lặp (`S = 0` cho tổng, `T = 1` cho tích), trong thân chỉ cộng/nhân dồn: `S += i;`, `T *= i;`."},
+  {"front": "Vì sao viết `S += 1.0 / mau` thay vì `S += 1 / mau`?", "back": "`1` và `mau` đều nguyên → `1 / mau` là **phép chia nguyên**, luôn bằng `0` khi `mau > 1`. Viết `1.0` ép thành chia số thực."},
+  {"front": "Điều kiện lặp của bài 'nhập `n` thuộc `[a; b]`, sai thì nhập lại' viết thế nào?", "back": "**Phủ định** của điều kiện hợp lệ: `do { ... } while (n < a || n > b);` - lặp khi **sai**, không phải khi đúng."},
+  {"front": "Trong vòng lặp lồng nhau, mối quan hệ số lần lặp của vòng trong và vòng ngoài?", "back": "Vòng trong chạy **hết mọi bước** cho mỗi 1 bước của vòng ngoài → tổng số lần thân trong chạy = tích số vòng của hai vòng (`3 x 4 = 12` cho `i <= 3`, `j <= 4`)."}
+]
+```
+
+### Điền khuyết: đọc lại bản tóm tắt
+
+Nhấn vào từng ô trống để lật đáp án, hoặc "Reveal all" để hiện tất cả.
+
+```cloze
+Cấu trúc lặp thực hiện lại một khối lệnh khi {{c1::điều kiện}} còn thỏa mãn - phải xác định kỹ điều kiện để tránh {{c2::lặp vô hạn}}. `for` gồm ba phần: {{c3::start}} khởi tạo (1 lần), {{c4::stop}} kiểm tra điều kiện, {{c5::step}} cập nhật biến điều khiển - `start` và `step` được phép {{c6::bỏ trống}}.
+```
+
+```cloze
+`while` kiểm tra điều kiện {{c1::trước}} mỗi lần lặp nên thân có thể chạy {{c2::0}} lần; `do-while` kiểm tra {{c3::sau}} nên thân luôn chạy ít nhất {{c4::1}} lần. `break` {{c5::kết thúc}} vòng lặp; `continue` chỉ bỏ qua phần còn lại của {{c6::bước lặp hiện tại}}.
+```
+
+```cloze
+Ba kỹ thuật hay dùng với vòng lặp: {{c1::tích lũy}} (biến kết quả `S += i`, `T *= i`), {{c2::cờ}} (biến `bool` đánh dấu đã/không thỏa - vd kiểm tra nguyên tố), và {{c3::vét cạn}} bằng vòng lặp lồng nhau (liệt kê mọi bộ nghiệm). Với tổng phân số nhớ viết {{c4::1.0 / mau}} để tránh phép chia nguyên.
+```
+
+### Mẫu giải nhanh theo dạng đề
+
+```tabs
+[
+  {"label": "Nhập lại đến khi đúng", "content": "**Dạng**: bắt nhập giá trị thỏa điều kiện (đoạn, khoảng, dấu).\n\n```cpp\ndo\n{\n    cout << \"Nhap n = \";\n    cin >> n;\n} while (n < a || n > b);   // lặp khi SAI\n```\n\nĐiều kiện lặp = **phủ định** của điều kiện hợp lệ: muốn `n` thuộc `[a; b]` thì lặp khi `n < a || n > b`."},
+  {"label": "Tích lũy tổng/tích", "content": "**Dạng**: tính $S = 1 + 2 + \\dots + n$ hoặc $T = n!$.\n\n```cpp\nint S = 0;\nfor (int i = 1; i <= n; i++)\n    S += i;\n```\n\nKhởi tạo đúng **phần tử trung hòa**: `0` cho tổng, `1` cho tích. Tích lớn nhớ dùng `long long`; tổng phân số nhớ `1.0 / mau`."},
+  {"label": "Tìm phần tử đầu tiên", "content": "**Dạng**: in **số đầu tiên** thỏa điều kiện (vd chia hết cho 3 và 9).\n\n```cpp\nfor (int i = 1; i <= 50; i++)\n    if (i % 3 == 0 && i % 9 == 0)\n    {\n        cout << i;\n        break;   // thấy rồi dừng luôn\n    }\n```\n\nQuên `break` thì vòng lặp in **tất cả** số thỏa - sai yêu cầu 'đầu tiên'."},
+  {"label": "Kiểm tra nguyên tố", "content": "**Dạng**: `n` có phải số nguyên tố không - kỹ thuật **cờ**.\n\n```cpp\nbool nguyenTo = n >= 2;\nfor (int i = 2; i * i <= n; i++)\n    if (n % i == 0)\n    {\n        nguyenTo = false;\n        break;   // có ước rồi, khỏi xét tiếp\n    }\n```\n\nChỉ cần duyệt tới $\\sqrt{n}$; gặp ước đầu tiên là kết luận được luôn."},
+  {"label": "Vét cạn bộ nghiệm", "content": "**Dạng**: liệt kê mọi nghiệm $2x + 7y + 9z = 979$ với $x, y, z > 0$.\n\n```cpp\nfor (int x = 1; 2 * x + 7 + 9 <= 979; x++)\n  for (int y = 1; 2 * x + 7 * y + 9 <= 979; y++)\n    for (int z = 1; 2 * x + 7 * y + 9 * z <= 979; z++)\n      if (2 * x + 7 * y + 9 * z == 979)\n          cout << x << ' ' << y << ' ' << z << endl;\n```\n\nVòng lồng vét cạn mọi bộ, `if` lọc nghiệm đúng. Biến thể 'tìm bộ lớn nhất' thêm biến `max` lưu bộ tốt nhất."}
+]
+```
+
+### Checklist tự chấm trước khi thi
+
+- [ ] Viết được cả 3 vòng lặp cho bài "nhập n cho tới khi hợp lệ" và nói được khi nào dùng cái nào
+- [ ] Vẽ được sơ đồ khối của `for`: start (1 lần) → stop → thân → step → quay lại stop
+- [ ] Nêu được 2 lỗi hay gây lặp vô hạn (quên cập nhật biến điều khiển trong `while`; `continue` đặt trước lệnh cập nhật)
+- [ ] Đếm được số lần lặp của `for` bất kỳ - chú ý bẫy `i <= n` vs `i < n` (off-by-one)
+- [ ] Viết được khuôn tích lũy `S += i`, `T *= i` và khuôn cờ `bool` cho bài nguyên tố
+- [ ] Viết được điều kiện lặp "nhập sai thì nhập lại" - phủ định của điều kiện hợp lệ
+- [ ] Làm được bài tổng phân số (nhớ `1.0 / mau`) và bài liệt kê nghiệm bằng vòng lồng
+- [ ] Làm hết 12 câu quiz bên dưới mà không xem đáp án
+
+### Câu hỏi ôn tập
 
 ```quiz
 {
@@ -706,12 +777,3 @@ Lan 2:
   ]
 }
 ```
-
-## Tổng kết
-
-- Cấu trúc lặp dùng để thực hiện lặp lại một khối lệnh khi điều kiện thỏa mãn - phải xác định kỹ điều kiện để tránh lặp vô hạn.
-- `for (start; stop; step)`: `start` khởi tạo biến điều khiển, `stop` kiểm tra sau mỗi lần lặp, `step` cập nhật biến điều khiển - `start`/`step` có thể bỏ trống.
-- `while (condition)`: kiểm tra **trước** mỗi lần lặp, thân có thể chạy 0 lần - tương đương `for (; condition;)`.
-- `do { } while (condition)`: kiểm tra **sau** mỗi lần lặp, thân luôn chạy ít nhất 1 lần - hợp bài toán nhập lại cho tới khi hợp lệ; nhớ `;` cuối `while`.
-- `break` chấm dứt hoàn toàn cấu trúc lặp; `continue` bỏ qua phần còn lại của bước lặp hiện tại và sang bước tiếp theo.
-- Kỹ thuật hay dùng: **tích lũy** (`S += i`, `T *= i`), **cờ** (`bool nguyenTo`), **vét cạn** bằng vòng lặp lồng nhau, chú ý `long long` khi tích lũy lớn và `1.0 / mau` để chia thực.

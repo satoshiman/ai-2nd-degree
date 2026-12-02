@@ -3,3 +3,4 @@ _html/
 _mdsvr/export-state.json
 node_modules/
 _preview/
+.review/

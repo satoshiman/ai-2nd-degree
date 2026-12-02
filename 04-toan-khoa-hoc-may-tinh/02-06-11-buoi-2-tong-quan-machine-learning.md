@@ -702,9 +702,73 @@ Cùng một chữ cái nhưng **kiểu chữ khác nhau → ý nghĩa toán họ
 | $\arg\max$ / $\arg\min$ | "arg max / arg min" | giá trị đối số làm hàm đạt max / min |
 | $\mathbb{R}^D$ | "R to the D" | R mũ D (= không gian D chiều) |
 
-## Tự kiểm tra
+## Ôn tập
 
-Quiz ôn lại nội dung buổi học – chế độ *practice* chấm từng câu:
+Phần này gom lại những ý cần **nhớ lâu** của buổi 2 - đọc nhanh trước khi thi rồi tự kiểm bằng flashcard, bài điền khuyết và quiz bên dưới.
+
+Ba câu chốt buổi: =="học" = tìm score function g ∈ H tối thiểu hóa loss trên dữ liệu D==; ==gradient descent đi ngược gradient: w mới = w cũ − η·∇L==; và ==hạng ma trận quyết định hệ có vô nghiệm, duy nhất hay vô số nghiệm==.
+
+### Flashcards: khái niệm cốt lõi
+
+```flashcard
+[
+  {"front": "Score function là gì? Dự đoán phân loại lấy từ score thế nào?", "back": "Hàm gán mỗi đầu vào $\\mathbf{x}$ một điểm số cho từng lớp (logits). Dự đoán = lớp có score cao nhất: $\\hat{y} = \\arg\\max_c s_c(\\mathbf{x})$. Score **không phải xác suất** - có thể âm hay lớn hơn 1."},
+  {"front": "Loss function và training loss là gì?", "back": "$L(y, s(\\mathbf{x}))$ đo **mức độ sai** của score function trên một mẫu - càng nhỏ càng tốt. Training loss = trung bình loss trên $n$ mẫu: $L_{\\mathcal{D}} = \\frac{1}{n}\\sum_i L(y_i, s(\\mathbf{x}_i))$."},
+  {"front": "Quy trình 3 bước của một bài toán học?", "back": "(1) Chọn **score function** → xác định tập $\\mathcal{H}$; (2) chọn **hàm mục tiêu** (loss cần min, hoặc likelihood/margin cần max); (3) **tối ưu hóa** tìm tham số → ra $g$."},
+  {"front": "Viết công thức cập nhật của gradient descent và giải thích dấu trừ.", "back": "$\\mathbf{w}_{k+1} = \\mathbf{w}_k - \\eta\\,\\nabla L(\\mathbf{w}_k)$. $\\nabla L$ chỉ hướng hàm **tăng** nhanh nhất → trừ đi là đi theo hướng **giảm** nhanh nhất (xuống dốc)."},
+  {"front": "Learning rate $\\eta$ quá nhỏ / quá lớn thì sao?", "back": "Quá nhỏ → hội tụ rất chậm; quá lớn → nhảy quá đà, dao động hai bên min hoặc **phân kỳ**. $\\eta$ là hyperparameter do người chọn."},
+  {"front": "Hạng ma trận quyết định số nghiệm của hệ $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ thế nào?", "back": "Có nghiệm ⟺ $\\text{rank}(\\mathbf{A}) = \\text{rank}([\\mathbf{A}|\\mathbf{b}])$; rank = số ẩn → **nghiệm duy nhất**; rank < số ẩn → **vô số nghiệm** (có $n - \\text{rank}$ ẩn tự do); hai rank khác nhau → **vô nghiệm**. Số pivot sau khử Gauss = rank."},
+  {"front": "Normal equations của linear regression viết thế nào? Đến từ đâu?", "back": "$\\mathbf{X}^{\\mathsf{T}}\\mathbf{X}\\,\\mathbf{w} = \\mathbf{X}^{\\mathsf{T}}\\mathbf{y}$ - từ đặt $\\nabla_{\\mathbf{w}} L = \\mathbf{0}$ với squared-error loss; cũng là điều kiện 'residual vuông góc không gian cột' của least squares."},
+  {"front": "Khi nào $(\\mathbf{A}^{\\mathsf{T}}\\mathbf{A})^{-1}$ tồn tại? Cứu bằng gì?", "back": "⟺ $\\text{rank}(\\mathbf{A}) = n$ ⟺ các cột $\\mathbf{A}$ **độc lập tuyến tính** (full column rank). Hỏng khi đa cộng tuyến hoặc $m < n$ → cứu bằng **ridge**: cộng $\\lambda\\mathbf{I}$ (luôn khả nghịch) hoặc pseudo-inverse đầy đủ qua SVD."},
+  {"front": "Hessian xác định dương/âm/không xác định nói gì về điểm tới hạn?", "back": "$\\mathbf{H}$ xác định **dương** (mọi trị riêng > 0) → **cực tiểu** (đáy bát); xác định **âm** → **cực đại**; không xác định (cả trị riêng + lẫn −) → **điểm yên ngựa** - cơn ác mộng của deep learning."},
+  {"front": "Perceptron là gì? Viết công thức.", "back": "Score function tuyến tính + hàm dấu: $h(\\mathbf{x}) = \\text{sign}(\\mathbf{w}^{\\mathsf{T}}\\mathbf{x} + b)$ với $b = -\\text{threshold}$. Đây là **một nơ-ron đơn lẻ** - đơn vị cơ bản của neural network."},
+  {"front": "Ý tưởng của SVM hard-margin?", "back": "Chọn siêu phẳng có **margin lớn nhất** giữa 2 lớp: $\\min \\frac{1}{2}\\|\\mathbf{w}\\|^2$ ⟺ $\\max$ margin $\\frac{2}{\\|\\mathbf{w}\\|}$. Chỉ các **support vectors** (điểm sát lề) quyết định siêu phẳng."},
+  {"front": "Nhân ma trận: điều kiện và kích thước kết quả?", "back": "$(m \\times n)(n \\times k) \\to m \\times k$ - **hai chiều trong bằng nhau thì nhân được, hai chiều ngoài là kết quả**. Phép nhân **không giao hoán** nhưng kết hợp được."}
+]
+```
+
+### Điền khuyết: đọc lại bản tóm tắt
+
+Nhấn vào từng ô trống để lật đáp án, hoặc "Reveal all" để hiện tất cả.
+
+```cloze
+Quy trình một bài toán học: chọn {{c1::score function}} để xác định tập giả thuyết $\mathcal{H}$, chọn {{c2::hàm mục tiêu}} (loss cần {{c3::cực tiểu}}, likelihood hoặc margin cần {{c4::cực đại}}), rồi {{c5::tối ưu hóa}} để tìm tham số. Score function tường minh viết được công thức đóng; trong mạng nơ-ron sâu thì {{c6::không tường minh}}.
+```
+
+```cloze
+Gradient descent cập nhật $\mathbf{w}_{k+1} = \mathbf{w}_k$ {{c1::−}} $\eta\,\nabla L$ - dấu trừ nghĩa là đi {{c2::ngược}} hướng gradient, tức hướng hàm {{c3::giảm}} nhanh nhất. $\eta$ quá nhỏ → hội tụ {{c4::chậm}}; quá lớn → {{c5::dao động}} hoặc phân kỳ. Điều kiện tối thượng của mọi phương pháp lặp: phải {{c6::hội tụ}}.
+```
+
+```cloze
+Khử Gauss dùng 3 phép biến đổi sơ cấp trên hàng: đổi chỗ, nhân với số {{c1::khác 0}}, {{c2::cộng bội số}} một hàng vào hàng khác - không làm đổi tập nghiệm. Số {{c3::pivot}} = hạng ma trận; pivot bằng số ẩn → nghiệm {{c4::duy nhất}}; ít hơn → {{c5::vô số}} nghiệm; hàng dạng $[0 \dots 0 \mid c]$ với $c \neq 0$ → {{c6::vô nghiệm}}.
+```
+
+### Mẫu giải nhanh theo dạng đề
+
+```tabs
+[
+  {"label": "Đếm pivot → số nghiệm", "content": "**Dạng**: hệ $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ có bao nhiêu nghiệm?\n\n1. Khử Gauss $[\\mathbf{A}|\\mathbf{b}]$ về dạng bậc thang.\n2. Đếm pivot của phần $\\mathbf{A}$ → rank.\n3. Đọc kết luận:\n   - Hàng $[0 \\dots 0 \\;|\\; c]$, $c \\neq 0$ → **vô nghiệm**\n   - rank $= n$ → **nghiệm duy nhất**\n   - rank $< n$ → **vô số nghiệm**, có $n - \\text{rank}$ ẩn tự do\n\nNghiệm tổng quát = một nghiệm riêng + tổ hợp nghiệm hệ thuần nhất."},
+  {"label": "Min hay max?", "content": "**Dạng**: hàm mục tiêu này cần minimize hay maximize?\n\nHỏi: 'hàm đo cái gì?'\n\n- Đo **sai số / độ xấu / hình phạt** → **min**: squared error, cross-entropy, hinge loss, $\\frac{1}{2}\\|\\mathbf{w}\\|^2$, penalty $L_1/L_2$.\n- Đo **độ đúng / độ tốt** → **max**: likelihood, margin, accuracy, $F_1$, reward.\n\nMin ↔ max chỉ là đổi dấu: SVM nói 'max margin $\\frac{2}{\\|\\mathbf{w}\\|}$' cũng là 'min $\\frac{1}{2}\\|\\mathbf{w}\\|^2$'."},
+  {"label": "Cực trị hàm nhiều biến", "content": "**Dạng**: phân loại điểm tới hạn của $f(\\mathbf{w})$.\n\n1. Giải $\\nabla f = \\mathbf{0}$ → điểm tới hạn.\n2. Xét Hessian $\\mathbf{H}$ tại điểm đó (trị riêng hoặc Sylvester):\n   - Xác định dương → **cực tiểu**\n   - Xác định âm → **cực đại**\n   - Không xác định → **yên ngựa**\n\nLý do: Taylor bậc 2 $L(\\mathbf{w}) \\approx L(\\mathbf{w}^*) + \\frac{1}{2}(\\mathbf{w} - \\mathbf{w}^*)^{\\mathsf{T}}\\mathbf{H}(\\mathbf{w} - \\mathbf{w}^*)$ - gần điểm tới hạn hàm 'trông như' dạng toàn phương."},
+  {"label": "Phản ví dụ ma trận", "content": "**Dạng**: đẳng thức ma trận này đúng hay sai?\n\nCác bẫy kinh điển:\n\n- $(\\mathbf{A}\\mathbf{B})^{-1} = \\mathbf{B}^{-1}\\mathbf{A}^{-1}$ - đảo thứ tự, **không** giữ nguyên\n- $(\\mathbf{A} + \\mathbf{B})^{-1} \\neq \\mathbf{A}^{-1} + \\mathbf{B}^{-1}$\n- $(\\mathbf{A} + \\mathbf{B})^{\\mathsf{T}} = \\mathbf{A}^{\\mathsf{T}} + \\mathbf{B}^{\\mathsf{T}}$ - cái này **đúng**\n- $(\\mathbf{A}\\mathbf{B})^{\\mathsf{T}} = \\mathbf{B}^{\\mathsf{T}}\\mathbf{A}^{\\mathsf{T}}$ - đảo thứ tự\n\nMẹo: nghịch đảo và chuyển vị cùng 'đảo thứ tự qua tích', nhưng chỉ chuyển vị mới đi qua được phép **cộng**."}
+]
+```
+
+### Checklist tự chấm trước khi thi
+
+- [ ] Vẽ được sơ đồ learning components ($f \to \mathcal{D}$, $\mathcal{H} \to \mathcal{A} \to g \approx f$) và xếp đúng vai từng thành phần
+- [ ] Phân biệt được score function (thứ cần tìm, $\in \mathcal{H}$) và loss function (thước chấm chọn $g$)
+- [ ] Viết được công thức gradient descent và giải thích tác dụng của $\eta$
+- [ ] Khử Gauss một hệ nhỏ, đếm pivot và kết luận vô nghiệm / duy nhất / vô số nghiệm
+- [ ] Viết được normal equations và giải thích vì sao hệ quá xác định phải least squares
+- [ ] Nêu được điều kiện $\mathbf{A}^{\mathsf{T}}\mathbf{A}$ khả nghịch và cách cứu bằng ridge ($\lambda\mathbf{I}$)
+- [ ] Nêu được ý tưởng SVM: margin lớn nhất, $\min \frac{1}{2}\|\mathbf{w}\|^2$, support vectors quyết định siêu phẳng
+- [ ] Nhớ các bẫy: score ≠ xác suất; nhân ma trận không giao hoán; nghịch đảo/chuyển vị đảo thứ tự
+- [ ] Làm hết các câu quiz bên dưới mà không xem đáp án
+
+### Câu hỏi ôn tập
+
+Quiz ôn lại nội dung buổi học - chế độ *practice* chấm từng câu:
 
 ```quiz
 {

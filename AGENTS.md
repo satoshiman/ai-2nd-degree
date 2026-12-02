@@ -54,6 +54,8 @@ ai-2nd-degree/
 - Ngôn ngữ trong giao tiếp với người dùng: tiếng Việt.
 - Thuật ngữ kỹ thuật: ghi dạng `Tiếng Việt (English)` — vd: `Học máy (Machine Learning)`, `Lan truyền ngược (Backpropagation)`. Từ thông dụng viết luôn tiếng Anh — vd: `linear regression`, `gradient descent`.
 - **Không** tự tạo quiz (` ```quiz `) trong file buổi học — chỉ tạo khi người dùng yêu cầu.
+- Phần **Ôn tập** (`## Ôn tập` cuối file - flashcard, cloze, tabs, checklist...) cũng **chỉ tạo khi người dùng yêu cầu**, không tự thêm vào file buổi học.
+- `==highlight==` được dùng **tự nhiên trong nội dung bài học** (không giới hạn phần Ôn tập) để đánh dấu ý chính, định nghĩa, công thức cần nhớ - giúp lướt bài và ghi nhớ tốt hơn. Rải vừa phải: chỉ bôi vàng cụm ngắn đáng nhớ, không highlight cả câu dài hay cả đoạn.
 
 ## Format Markdown mdsvr hỗ trợ
 
@@ -157,3 +159,28 @@ Không dùng `:::note`, `:::warning`, `:::tip`, `:::danger`.
 - Quiz **render LaTeX** `$...$` trong `question`, `options`, `explanation` và `answer` của `self-check` (từ mdsvr 2.8.1) - viết công thức LaTeX như body. Lưu ý JSON strict nên phải escape backslash: `\\mathbf`, `\\sqrt`, `\\|`, `\\langle`...
 - Distractor phải hợp lý (misconception phổ biến); không dùng "none of the above".
 - Đáp án nằm trong source — chỉ dùng cho tự học, không cho kiểm tra bắt buộc.
+
+### Ôn tập (learning blocks)
+
+Phần `## Ôn tập` đặt **cuối file buổi học**, gom ý cần nhớ lâu để tự kiểm. Chỉ tạo khi người dùng yêu cầu. Cấu trúc gợi ý (xem mẫu `03-co-so-du-lieu/03-19-11-buoi-3-dai-so-quan-he.md`):
+
+1. Mở đầu: các câu chốt buổi học, dùng `==highlight==` cho ý chính.
+2. ` ```flashcard ` ôn khái niệm/công thức.
+3. ` ```cloze ` điền khuyết trên đoạn tóm tắt.
+4. ` ```tabs ` cho các biến thể cùng loại (vd mẫu giải theo dạng đề).
+5. Task list `- [ ]` làm checklist tự chấm trước thi.
+
+Syntax các block (mdsvr 2.9.0+):
+
+- ` ```flashcard `: strict JSON array `[{"front": "...", "back": "..."}]`, ≥2 thẻ. Front/back hỗ trợ inline markdown.
+- ` ```cloze `: **không phải JSON** - là đoạn markdown thường chứa marker `{{cN::đáp án}}` (`cN` = id thẻ: `c1`, `c2`...). Viết LaTeX `\sigma` bình thường, không cần escape kép.
+- ` ```tabs `: strict JSON array `[{"label": "...", "content": "..."}]`. `content` là markdown đầy đủ (code fence, callout render được); xuống dòng viết `\n`.
+- `==text==`: highlight ý chốt - dùng inline, cả trong nội dung bài học lẫn phần Ôn tập.
+- `- [ ]` / `- [x]`: task list cho checklist.
+
+Quy tắc LaTeX trong learning blocks (đã kiểm chứng bằng `npm run export`):
+
+- **Render được** `$...$` và ` ```math `: trong `front`/`back` của flashcard, trong `content` của tabs, trong passage của ` ```cloze ` (ngoài marker).
+- **Không render** bên trong marker `{{cN::...}}` và bên trong `==highlight==` - hai chỗ này hiển thị text thuần, phải dùng ký hiệu Unicode (σ, π, ⋈, ÷, ∩...) thay LaTeX.
+- JSON strict trong `flashcard`/`tabs`: escape backslash gấp đôi - `\\sigma`, `\\pi`, `\\bowtie`, `\\Im`...
+- Verify LaTeX render đúng: `npm run export` rồi grep `class="katex"` trong `_html/public/.../index.html`.

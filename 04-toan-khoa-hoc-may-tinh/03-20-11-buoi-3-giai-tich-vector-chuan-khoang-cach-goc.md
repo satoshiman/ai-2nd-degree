@@ -593,3 +593,66 @@ D2 = np.clip(D2, 0, None)
 - **Chuẩn**: tổng quát hóa "độ dài" – $L_1$, $L_2$, $L_p$, $L_\infty$; nền của regularization trong ML.
 - **Khoảng cách**: chuẩn của hiệu $d(\mathbf{x}, \mathbf{y}) = \|\mathbf{x} - \mathbf{y}\|$ – nền của k-NN, k-means, least squares.
 - **Góc**: $\cos\omega = \dfrac{\langle \mathbf{x}, \mathbf{y} \rangle}{\|\mathbf{x}\|\|\mathbf{y}\|}$; tích vô hướng $= 0$ ⟺ trực giao; cosine similarity đo độ tương đồng của embedding.
+
+## Ôn tập
+
+Phần này gom lại những ý cần **nhớ lâu** của buổi 3 - đọc nhanh trước khi thi rồi tự kiểm bằng flashcard và bài điền khuyết bên dưới.
+
+Ba câu chốt buổi: ==cơ sở = hệ sinh tối thiểu = tập độc lập tối đại==; ==có tích trong là có đủ bộ dài - xa - góc - vuông góc==; và ==mỗi chuẩn là một thước đo khác nhau - đổi chuẩn là đổi "gần/xa"==.
+
+### Flashcards: khái niệm cốt lõi
+
+```flashcard
+[
+  {"front": "Tổ hợp tuyến tính là gì? Viết dạng ma trận.", "back": "$\\mathbf{w} = x_1\\mathbf{v}_1 + \\dots + x_p\\mathbf{v}_p$ - 'trộn' các vector theo hệ số. Dạng ma trận: $\\sum_k z_k\\mathbf{u}_k = \\mathbf{W}\\mathbf{z}$ với $\\mathbf{W}$ có các cột là $\\mathbf{u}_k$ - đúng column picture."},
+  {"front": "Định nghĩa độc lập tuyến tính.", "back": "$x_1\\mathbf{v}_1 + \\dots + x_p\\mathbf{v}_p = \\theta$ chỉ có **nghiệm tầm thường** (mọi hệ số = 0) ⟺ không vector nào viết được qua các vector còn lại."},
+  {"front": "Các dấu hiệu nhận biết nhanh phụ thuộc tuyến tính?", "back": "Tập chứa vector $\\theta$; hai vector **cùng phương** ($\\mathbf{v}_2 = k\\mathbf{v}_1$); số vector $>$ số chiều ($p > n$). Độc lập ⟺ $\\text{rank}(\\mathbf{V}) = p$ (khử Gauss đếm pivot)."},
+  {"front": "Phân biệt hệ sinh, độc lập tuyến tính và cơ sở.", "back": "**Hệ sinh** = sinh ra đủ cả không gian (được thừa); **độc lập** = không thừa (được thiếu); **cơ sở** = vừa đủ vừa không thừa = hệ sinh tối thiểu = tập độc lập tối đại. Mọi vector biểu diễn **duy nhất** qua cơ sở."},
+  {"front": "Cơ sở trực giao/trực chuẩn 'xịn' ở điểm gì?", "back": "Tọa độ tính trực tiếp bằng tích vô hướng: trực giao $\\lambda_i = \\frac{\\langle \\mathbf{x}, \\mathbf{b}_i \\rangle}{\\langle \\mathbf{b}_i, \\mathbf{b}_i \\rangle}$, trực chuẩn $\\lambda_i = \\langle \\mathbf{x}, \\mathbf{b}_i \\rangle$ - không cần giải hệ. Đây là lý do PCA dùng cơ sở trực chuẩn."},
+  {"front": "Công thức giảm chiều $\\mathbf{x} \\approx \\mathbf{W}\\mathbf{z}$ nói gì?", "back": "Mỗi điểm $\\mathbf{x}_n \\in \\mathbb{R}^D$ xấp xỉ tổ hợp của $K$ vector cơ sở chung ($K \\ll D$): chỉ lưu $K$ hệ số $\\mathbf{z}_n$ thay $D$ tọa độ. PCA: $\\mathbf{z}_n = \\mathbf{W}^{\\mathsf{T}}\\mathbf{x}_n$ (nhớ trừ trung bình)."},
+  {"front": "Bốn tiên đề của tích trong?", "back": "(1) Phân phối theo phép cộng; (2) kéo vô hướng ra ngoài; (3) **đối xứng** $\\langle \\mathbf{v}, \\mathbf{w} \\rangle = \\langle \\mathbf{w}, \\mathbf{v} \\rangle$; (4) $\\langle \\mathbf{v}, \\mathbf{v} \\rangle \\geq 0$, bằng 0 chỉ khi $\\mathbf{v} = \\theta$."},
+  {"front": "$\\mathbf{x}^{\\mathsf{T}}\\mathbf{A}\\mathbf{y}$ là inner product khi nào?", "back": "⟺ $\\mathbf{A}$ **vừa đối xứng vừa xác định dương**. Bẫy: xác định dương một mình chưa đủ - thiếu đối xứng vẫn hỏng tiên đề 3."},
+  {"front": "Ba tiên đề của chuẩn?", "back": "**Tuyệt đối thuần nhất** $\\|\\lambda\\mathbf{x}\\| = |\\lambda|\\,\\|\\mathbf{x}\\|$; **bất đẳng thức tam giác** $\\|\\mathbf{x} + \\mathbf{y}\\| \\leq \\|\\mathbf{x}\\| + \\|\\mathbf{y}\\|$; **xác định dương** $\\|\\mathbf{x}\\| = 0 \\iff \\mathbf{x} = \\theta$."},
+  {"front": "Viết công thức các chuẩn $L_1$, $L_2$, $L_\\infty$.", "back": "$\\|\\mathbf{x}\\|_1 = \\sum_i |x_i|$ (Manhattan); $\\|\\mathbf{x}\\|_2 = \\sqrt{\\sum_i x_i^2}$ (Euclid, mặc định khi không ghi chỉ số); $\\|\\mathbf{x}\\|_\\infty = \\max_i |x_i|$. Tự kiểm: $\\|\\mathbf{x}\\|_\\infty \\leq \\|\\mathbf{x}\\|_2 \\leq \\|\\mathbf{x}\\|_1$."},
+  {"front": "Khoảng cách và góc định nghĩa qua chuẩn/tích trong thế nào?", "back": "$d(\\mathbf{x}, \\mathbf{y}) = \\|\\mathbf{x} - \\mathbf{y}\\|$; $\\cos\\omega = \\frac{\\langle \\mathbf{x}, \\mathbf{y} \\rangle}{\\|\\mathbf{x}\\|\\,\\|\\mathbf{y}\\|}$; trực giao ⟺ $\\langle \\mathbf{x}, \\mathbf{y} \\rangle = 0$. Cauchy–Schwarz bảo đảm $|\\cos\\omega| \\leq 1$."},
+  {"front": "Cosine similarity khác khoảng cách Euclid ở điểm gì?", "back": "Cosine chỉ đo **hướng**, bỏ qua độ lớn - chuẩn cho embedding văn bản/ảnh; Euclid đo cả độ lớn - nhạy với đặc trưng chưa scale. Sau khi chuẩn hóa: **Euclid nhỏ nhất ⟺ cosine lớn nhất**."}
+]
+```
+
+### Điền khuyết: đọc lại bản tóm tắt
+
+Nhấn vào từng ô trống để lật đáp án, hoặc "Reveal all" để hiện tất cả.
+
+```cloze
+Tập vector độc lập tuyến tính khi phương trình tổ hợp bằng vector không chỉ có {{c1::nghiệm tầm thường}}. Phụ thuộc nghĩa là có vector viết được qua các vector còn lại - tức {{c2::thừa}} thông tin. Ba dấu hiệu chắc phụ thuộc: chứa vector không, hai vector {{c3::cùng phương}}, hoặc số vector lớn hơn {{c4::số chiều}}.
+```
+
+```cloze
+Cơ sở = hệ sinh {{c1::tối thiểu}} = tập độc lập {{c2::tối đại}} - mọi vector biểu diễn {{c3::duy nhất}} qua nó. Với cơ sở {{c4::trực chuẩn}} (đôi một vuông góc + chuẩn bằng 1), tọa độ chỉ là tích vô hướng. Có {{c5::tích trong}} là sinh ra đủ: chuẩn, khoảng cách, góc và trực giao.
+```
+
+```cloze
+Chuẩn thỏa 3 tiên đề: {{c1::tuyệt đối thuần nhất}}, {{c2::bất đẳng thức tam giác}}, {{c3::xác định dương}}. $L_1$ là tổng trị tuyệt đối, $L_2$ là căn tổng bình phương (mặc định khi không ghi chỉ số), $L_\infty$ lấy phần tử {{c4::lớn nhất}}. Khoảng cách = chuẩn của {{c5::hiệu}}; cosine đo {{c6::góc}} giữa hai vector, chỉ quan tâm hướng.
+```
+
+### Mẫu giải nhanh theo dạng đề
+
+```tabs
+[
+  {"label": "Xét độc lập tuyến tính", "content": "**Dạng**: tập $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_p\\}$ độc lập hay phụ thuộc?\n\nThứ tự thử từ rẻ đến đắt:\n\n1. Có vector $\\theta$? Hai vector tỉ lệ? $p > n$? → **phụ thuộc** ngay.\n2. $p = n$: tính $\\det$ ma trận cột - $\\neq 0$ → độc lập.\n3. Tổng quát: khử Gauss, $\\text{rank} = p$ → độc lập; $< p$ → phụ thuộc."},
+  {"label": "Kiểm inner product", "content": "**Dạng**: $\\langle \\mathbf{x}, \\mathbf{y} \\rangle = \\mathbf{x}^{\\mathsf{T}}\\mathbf{A}\\mathbf{y}$ có phải inner product?\n\n1. Kiểm **đối xứng** của $\\mathbf{A}$ trước - không đối xứng thì phản ví dụ $\\mathbf{e}_1, \\mathbf{e}_2$ là xong.\n2. Đối xứng rồi thì kiểm **xác định dương**: Sylvester - mọi định thức con chính > 0 ($2 \\times 2$: $a_{11} > 0$ và $\\det \\mathbf{A} > 0$).\n\nCả hai cùng đúng → inner product hợp lệ."},
+  {"label": "Tính norm / distance", "content": "**Dạng**: tính $\\|\\mathbf{x}\\|$ và $d(\\mathbf{x}, \\mathbf{y})$ theo các chuẩn.\n\n- $L_1$: cộng trị tuyệt đối từng tọa độ.\n- $L_2$: căn tổng bình phương.\n- $L_\\infty$: lấy $|x_i|$ lớn nhất.\n- $d(\\mathbf{x}, \\mathbf{y})$: tính $\\mathbf{u} = \\mathbf{x} - \\mathbf{y}$ **trước** rồi lấy chuẩn.\n\nTự kiểm kết quả: luôn có $\\|\\mathbf{x}\\|_\\infty \\leq \\|\\mathbf{x}\\|_2 \\leq \\|\\mathbf{x}\\|_1 \\leq \\sqrt{n}\\,\\|\\mathbf{x}\\|_2$."},
+  {"label": "Tính góc / cosine", "content": "**Dạng**: góc giữa hai vector, cosine similarity.\n\n```math\n\\cos\\omega = \\frac{\\langle \\mathbf{x}, \\mathbf{y} \\rangle}{\\|\\mathbf{x}\\| \\cdot \\|\\mathbf{y}\\|}\n```\n\n- Trực giao ⟺ tử = 0 - **không cần tính mẫu**.\n- Góc nhọn/tù chỉ cần nhìn **dấu tử**: dương → nhọn, âm → tù.\n- Bẫy: $\\mathbf{x}^{\\mathsf{T}}\\mathbf{x} = \\|\\mathbf{x}\\|^2$ chứ không phải $\\|\\mathbf{x}\\|$ - nhớ lấy căn."}
+]
+```
+
+### Checklist tự chấm trước khi thi
+
+- [ ] Viết được định nghĩa độc lập tuyến tính và 3 dấu hiệu nhận biết phụ thuộc nhanh
+- [ ] Phân biệt được hệ sinh / độc lập / cơ sở; nêu được vì sao biểu diễn qua cơ sở là duy nhất
+- [ ] Giải thích được vì sao cơ sở trực chuẩn cho tọa độ chỉ bằng tích vô hướng
+- [ ] Kể được 4 tiên đề tích trong và kiểm tra được $\mathbf{x}^{\mathsf{T}}\mathbf{A}\mathbf{y}$ có hợp lệ không
+- [ ] Tính được $L_1$, $L_2$, $L_\infty$, khoảng cách và cosine giữa hai vector
+- [ ] Nêu được ý nghĩa "đổi tích trong = đổi thước đo" (Mahalanobis)
+- [ ] Chọn được độ đo phù hợp: Euclid / Manhattan / cosine / Mahalanobis theo tình huống
+- [ ] Nhớ các bẫy: $p > n$ → phụ thuộc; $\mathbf{x}^{\mathsf{T}}\mathbf{x} = \|\mathbf{x}\|^2$; $L_0$, $L_{p<1}$, cosine distance không phải chuẩn/metric

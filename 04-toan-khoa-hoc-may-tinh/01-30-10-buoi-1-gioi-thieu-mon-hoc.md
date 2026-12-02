@@ -504,7 +504,71 @@ Một đơn đăng ký (đầu vào $x$) gồm các thông tin:
 > [!NOTE]
 > Đây là bài toán **phân loại nhị phân**: $x$ = vector đặc trưng của người đăng ký, $y \in \{\text{approve}, \text{reject}\}$. Quy luật thật $f$ = "tiêu chuẩn duyệt lý tưởng" mà ngân hàng không viết thành luật được — phải **học từ hồ sơ đơn cũ** (kinh nghiệm $E$).
 
-## Tự kiểm tra
+## Ôn tập
+
+Phần này gom lại những ý cần **nhớ lâu** của buổi 1 - đọc nhanh trước khi thi rồi tự kiểm bằng flashcard, bài điền khuyết và quiz bên dưới.
+
+Ba câu chốt buổi: ==học = cải thiện trên tác vụ T theo độ đo P nhờ kinh nghiệm E== (định nghĩa Mitchell); ==học một mô hình = tìm tham số của nó==; và ==mục tiêu là tổng quát hóa - làm đúng trên dữ liệu chưa thấy, không phải học thuộc dữ liệu train==.
+
+### Flashcards: khái niệm cốt lõi
+
+```flashcard
+[
+  {"front": "Phát biểu định nghĩa học máy của Tom Mitchell.", "back": "Chương trình **học** từ kinh nghiệm $E$ đối với lớp tác vụ $T$ và độ đo $P$ nếu hiệu năng trên $T$ - đo bằng $P$ - được cải thiện nhờ $E$. Với máy tính, $E$ chính là **dữ liệu**."},
+  {"front": "Trong bài toán spam filter, $T$, $E$, $P$ lần lượt là gì?", "back": "$T$: phân loại email spam/normal; $E$: tập email cũ đã gán nhãn; $P$: tỷ lệ % email phân loại đúng."},
+  {"front": "Vì sao accuracy 'ảo' khi dữ liệu mất cân bằng?", "back": "Vd 99% normal / 1% spam: mô hình luôn đoán *normal* cũng đạt 99% accuracy mà **không học được gì**. Phải dùng precision, recall, $F_1$ và/hoặc cân bằng lại dữ liệu."},
+  {"front": "Phân biệt FP và FN trong confusion matrix.", "back": "**FP** = đoán positive nhưng thực tế negative (*báo động giả*, bắt nhầm); **FN** = đoán negative nhưng thực tế positive (*bỏ sót*)."},
+  {"front": "Viết công thức precision, recall và $F_1$.", "back": "precision $= \\frac{TP}{TP+FP}$ (trong các mẫu đoán positive, bao nhiêu đúng); recall $= \\frac{TP}{TP+FN}$ (trong các mẫu positive thật, bắt được bao nhiêu); $F_1 = 2\\frac{P \\cdot R}{P + R}$ - **trung bình điều hòa**, không phải trung bình cộng."},
+  {"front": "Bài toán nào ưu tiên recall, bài toán nào ưu tiên precision?", "back": "**Recall cao** khi bỏ sót nguy hiểm (phát hiện khối u y khoa). **Precision cao** khi báo nhầm tệ hơn (spam filter gắn nhầm nhãn email quan trọng)."},
+  {"front": "Data leakage là gì?", "back": "Dữ liệu **test lộ vào quá trình train** - $P$ đo được sẽ 'ảo', không phản ánh khả năng thật. Test data tuyệt đối phải giữ riêng."},
+  {"front": "IoU đo gì? Ngưỡng 'đúng' phổ biến là bao nhiêu?", "back": "IoU = diện tích **giao / hợp** của box dự đoán và ground truth. Quy ước phổ biến: **IoU $\\geq 0.5$** tính là dự đoán đúng."},
+  {"front": "Embedding model làm gì?", "back": "Nhúng dữ liệu thô (text, ảnh, âm thanh) thành **vector trong $\\mathbb{R}^d$** sao cho dữ liệu giống nhau về ngữ nghĩa có vector **gần nhau** - vd vec(chó) gần vec(mèo) hơn vec(bàn)."},
+  {"front": "'Học' trong machine learning nghĩa đen là gì?", "back": "**Tìm tham số của mô hình** cho khớp dữ liệu - vd đi từ dạng $y = ax + b$ đến hàm cụ thể $y = 2x + 5$."},
+  {"front": "Nêu 4 thành phần của học máy.", "back": "**Generalization** (mục tiêu: làm đúng trên cái chưa thấy), **Data** (kinh nghiệm $E$: train + test), **Model** (giả định dạng quy luật, chứa tham số), **Algorithm** (learning tìm tham số + inference dùng mô hình)."},
+  {"front": "Trong sơ đồ learning components, $\\mathcal{H}$ và $g$ là gì?", "back": "$\\mathcal{H}$ = **tập mọi hàm ứng viên** (vd mọi đường thẳng $y = ax + b$) - chọn $\\mathcal{H}$ là chọn mô hình; $g \\in \\mathcal{H}$ = hàm cuối cùng algorithm chọn ra, chỉ cần $g \\approx f$, không đòi $g = f$."},
+  {"front": "Quy ước ký hiệu của môn học: chữ thường, thường đậm, hoa đậm, calligraphy?", "back": "Chữ thường = **scalar**; **thường đậm** ($\\mathbf{w}$) = **vector**; **hoa đậm** ($\\mathbf{X}$) = **ma trận**; calligraphy ($\\mathcal{X}, \\mathcal{H}$) = **tập hợp**."}
+]
+```
+
+### Điền khuyết: đọc lại bản tóm tắt
+
+Nhấn vào từng ô trống để lật đáp án, hoặc "Reveal all" để hiện tất cả.
+
+```cloze
+Theo Tom Mitchell, máy tính học khi hiệu năng {{c1::P}} trên tác vụ {{c2::T}} được cải thiện nhờ kinh nghiệm {{c3::E}} - với máy tính, E chính là {{c4::dữ liệu}}. Máy tự học ra {{c5::quy luật}} (hàm $f: x \to y$) chứ không được viết sẵn như lập trình truyền thống.
+```
+
+```cloze
+Confusion matrix gồm 4 ô: TP (đoán đúng positive), FP ({{c1::báo động giả}} - đoán positive nhưng thực tế negative), FN ({{c2::bỏ sót}} - đoán negative nhưng thực tế positive), TN (đoán đúng negative). Precision = TP/(TP + {{c3::FP}}), recall = TP/(TP + {{c4::FN}}), $F_1$ là trung bình {{c5::điều hòa}} của hai độ đo. Khi dữ liệu {{c6::mất cân bằng}}, accuracy trở nên ảo.
+```
+
+```cloze
+Bốn thành phần học máy: {{c1::tổng quát hóa}} (mục tiêu - làm đúng trên dữ liệu chưa thấy), {{c2::dữ liệu}} (train + test, test không được lộ vào train - {{c3::data leakage}}), {{c4::mô hình}} (giả định dạng quy luật, chứa tham số), {{c5::thuật toán}} (learning tìm tham số + inference dùng mô hình). 'Học' một mô hình = tìm {{c6::tham số}} của nó.
+```
+
+### Mẫu phân tích theo dạng đề
+
+```tabs
+[
+  {"label": "Xác định T - E - P", "content": "**Dạng**: cho một ứng dụng ML, xác định 3 thành phần của định nghĩa Mitchell.\n\n- **T** (task): công việc máy phải làm - phân loại, dự đoán, nhận diện...\n- **E** (experience): dữ liệu/kinh nghiệm nạp vào - tập mẫu đã gán nhãn\n- **P** (performance): thước đo làm tốt cỡ nào - accuracy, precision...\n\nVd: nhận diện chữ viết tay → T = nhận diện từ viết tay, E = CSDL ảnh đã gán nhãn, P = % từ phân loại đúng."},
+  {"label": "Chọn độ đo phù hợp", "content": "**Dạng**: nên dùng precision, recall hay accuracy?\n\n- Dữ liệu **mất cân bằng** → accuracy vô nghĩa, dùng precision/recall/$F_1$.\n- Bỏ sót (FN) **nguy hiểm** → tối đa hóa **recall** (y khoa, an ninh).\n- Báo nhầm (FP) **tốn kém** → tối đa hóa **precision** (spam filter).\n\nNguyên tắc: đánh giá mô hình cần **ít nhất 3 độ đo** - accuracy, precision, recall."},
+  {"label": "Xếp vai trong sơ đồ", "content": "**Dạng**: cho một thành phần, nó thuộc $f$, $\\mathcal{D}$, $\\mathcal{H}$, $\\mathcal{A}$ hay $g$?\n\n- $f$: quy luật **thật** - không bao giờ biết\n- $\\mathcal{D}$: các cặp (đầu vào, nhãn đúng) do $f$ sinh ra\n- $\\mathcal{H}$: họ hàm ứng viên = **mô hình/giả định** được chọn\n- $\\mathcal{A}$: cách chọn hàm tốt nhất trong $\\mathcal{H}$ = tối ưu tham số\n- $g \\approx f$: hàm cụ thể cuối cùng, một phần tử của $\\mathcal{H}$\n\nBẫy hay gặp: nhầm $\\mathcal{H}$ (tập hàm) với $g$ (một hàm cụ thể)."},
+  {"label": "Confusion matrix tính độ đo", "content": "**Dạng**: cho số TP, FP, FN, TN - tính accuracy, precision, recall.\n\n```math\n\\text{accuracy} = \\frac{TP + TN}{TP + FP + FN + TN}\n```\n\n```math\n\\text{precision} = \\frac{TP}{TP + FP}, \\qquad \\text{recall} = \\frac{TP}{TP + FN}\n```\n\n```math\nF_1 = 2\\,\\frac{P \\cdot R}{P + R}\n```\n\nMẹo nhớ mẫu số: **P**recision đếm trên các mẫu mô hình đoán **P**ositive (TP+FP); **R**ecall đếm trên các mẫu **R**eally positive thật (TP+FN)."}
+]
+```
+
+### Checklist tự chấm trước khi thi
+
+- [ ] Phát biểu được định nghĩa Mitchell và gán đúng $T$, $E$, $P$ cho ứng dụng bất kỳ
+- [ ] Phân biệt được lập trình truyền thống (người viết quy luật) vs ML (máy tự học quy luật từ dữ liệu)
+- [ ] Vẽ được confusion matrix $2 \times 2$ và tính tay accuracy, precision, recall, $F_1$
+- [ ] Giải thích được vì sao accuracy ảo khi dữ liệu mất cân bằng, và khi nào ưu tiên recall/precision
+- [ ] Nêu được 4 thành phần học máy và vai trò của $f$, $\mathcal{D}$, $\mathcal{H}$, $\mathcal{A}$, $g$ trong sơ đồ
+- [ ] Giải thích "học = tìm tham số" và vì sao chỉ cần $g \approx f$
+- [ ] Nhận diện được kiểu chữ ký hiệu: scalar / vector / ma trận / tập hợp
+- [ ] Làm hết 12 câu quiz bên dưới mà không xem đáp án
+
+### Câu hỏi ôn tập
 
 ```quiz
 {

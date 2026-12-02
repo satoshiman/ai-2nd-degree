@@ -1284,3 +1284,68 @@ $$\pi_{MaKH,\ MaB}\big(\sigma_{Year(NgayDat)=2015}(PHIEUDATBAO)\big) \div \pi_{M
 
 > [!NOTE]
 > Bộ 10 câu luyện gần đủ các phép: câu 1-2 là $\sigma$, câu 3-4 là $\sigma$ + kết 3 bảng, câu 5 luyện mẫu "cao nhất" (kết chéo + trừ, hoặc $\Im$ + kết bằng), câu 6 là $\cap$, câu 7-8 là $\Im$ (câu 8 thêm bước kết để lấy tên), câu 9-10 là $\div$.
+
+## Ôn tập
+
+Phần này gom lại những ý cần **nhớ lâu** của buổi 3 - đọc nhanh trước khi thi rồi tự kiểm bằng flashcard và bài điền khuyết bên dưới.
+
+Ba câu chốt chương: ==σ lọc dòng, π lọc cột==; ==mọi phép khác đều suy ra từ σ, π, ×, −, ∪==; và ==từ khóa của đề quyết định phép toán==.
+
+### Flashcards: khái niệm cốt lõi
+
+```flashcard
+[
+  {"front": "Đại số quan hệ dựa trên cơ sở toán học nào? Đối tượng xử lý là gì?", "back": "**Lý thuyết tập hợp**; đối tượng xử lý là các **quan hệ** - vào quan hệ, ra quan hệ (tính đóng) nên các phép lồng được vào nhau. ĐSQH là 'ngôn ngữ bên trong' mà HQTCSDL dùng để tối ưu câu `SELECT`."},
+  {"front": "Nêu 5 phép toán cơ bản của ĐSQH.", "back": "$\\sigma$ chọn, $\\pi$ chiếu, $\\times$ tích Descartes, $-$ trừ, $\\cup$ hợp. Mọi phép khác (giao, kết, chia) đều suy ra từ 5 phép này."},
+  {"front": "$\\sigma$ và $\\pi$ khác nhau thế nào?", "back": "$\\sigma$ lọc **dòng**: giữ nguyên mọi cột, có tính giao hoán. $\\pi$ lọc **cột**: không giao hoán, tự **bỏ bộ trùng** - tương đương `SELECT DISTINCT` chứ không phải `SELECT` thường."},
+  {"front": "Vì sao $\\pi$ không có tính giao hoán?", "back": "$\\pi_A(\\pi_B(R))$ chỉ hợp lệ khi $A \\subseteq B$ - phép chiếu trong phải giữ lại đủ cột cho phép chiếu ngoài."},
+  {"front": "$R \\times S$: bậc và số bộ kết quả ra sao?", "back": "**Cộng cột, nhân dòng**: bậc $= n + m$, số bộ $= |r| \\cdot |s|$. Đây là lý do tích Descartes gần như không bao giờ dùng một mình."},
+  {"front": "Viết định nghĩa phép kết qua các phép cơ bản.", "back": "$R \\bowtie_\\theta S = \\sigma_\\theta(R \\times S)$ - tích Descartes rồi giữ các cặp thỏa điều kiện kết. $\\theta$ chỉ gồm `=` thì gọi là **kết bằng** (equi-join)."},
+  {"front": "Natural join khác equi-join ở điểm gì?", "back": "Natural join tự ghép trên **mọi cột trùng tên** rồi **bỏ đi 1 cột trùng**; equi-join viết điều kiện `=` tường minh và giữ cả 2 cột. Coi chừng cột trùng tên mà khác nghĩa."},
+  {"front": "Điều kiện tương thích khả hợp (union-compatible) là gì?", "back": "Hai quan hệ **cùng số thuộc tính** và các thuộc tính tương ứng **cùng miền giá trị** - không đòi trùng tên cột. Bắt buộc cho $-$, $\\cup$, $\\cap$."},
+  {"front": "Viết phép giao qua phép trừ.", "back": "$R \\cap S = R - (R - S)$: lấy $R$ rồi bỏ phần của $R$ không nằm trong $S$."},
+  {"front": "So sánh với `null` trong điều kiện của $\\sigma$ thì sao?", "back": "So sánh có một vế `null` **không bao giờ cho kết quả đúng** (`UNKNOWN`) → $\\sigma$ lặng lẽ **loại** các bộ chứa null. Muốn giữ phải viết rõ `... OR col IS null`."},
+  {"front": "Khi nào dùng phép chia $\\div$? Công thức triển khai?", "back": "Câu hỏi có '**tất cả** / mọi' ($\\forall$). $R \\div S = \\pi_Y(R) - \\pi_Y((\\pi_Y(R) \\times S) - R)$ với $Y = R^+ - S^+$. Nhớ **chiếu bỏ cột thừa** trước khi chia."},
+  {"front": "Phân biệt 3 loại kết ngoài.", "back": "**⟕ left** giữ mọi bộ bên trái; **⟖ right** giữ bên phải; **⟗ full** giữ cả hai - bộ không khớp điền `null`. Từ khóa đề: 'tất cả X, kể cả X chưa có Y'."},
+  {"front": "Mẫu 'lớn nhất / nhỏ nhất' giải thế nào?", "back": "**Cách 1**: $\\rho$ tạo 2 bản sao, kết điều kiện $g_1 < g_2$ lấy các phần tử *bị vượt*, rồi **trừ** khỏi tập đầy đủ. **Cách 2**: $\\Im$ tính `max` rồi **kết bằng** giữ đúng dòng đạt max."},
+  {"front": "Ký hiệu gom nhóm và pipeline chuẩn?", "back": "${}_G\\Im_{F(A)}(E)$ - gom theo thuộc tính $G$, tính hàm $F(A)$ trên **từng nhóm** - mỗi nhóm ra đúng 1 dòng. Pipeline: $\\sigma$ lọc dòng → $\\Im$ gom nhóm → $\\sigma$ lọc nhóm (`HAVING`) → $\\pi$ cột ra."}
+]
+```
+
+### Điền khuyết: đọc lại bản tóm tắt
+
+Nhấn vào từng ô trống để lật đáp án, hoặc "Reveal all" để hiện tất cả.
+
+```cloze
+ĐSQH là mô hình toán học dựa trên {{c1::lý thuyết tập hợp}}. Kết quả của mỗi phép toán cũng là một {{c2::quan hệ}} (tính đóng) nên các phép có thể lồng nhau - đọc biểu thức {{c3::từ trong ra ngoài}}. Năm phép cơ bản gồm {{c4::chọn}} ($\sigma$), {{c5::chiếu}} ($\pi$), {{c6::tích Descartes}} ($\times$), {{c7::trừ}} ($-$) và {{c8::hợp}} ($\cup$).
+```
+
+```cloze
+Phép giao là phép suy dẫn: $R \cap S = R -$ {{c1::(R − S)}}. Phép kết cũng là phép suy dẫn: $R \bowtie_\theta S =$ {{c2::σ_θ(R × S)}}. Ba phép {{c3::trừ, hợp, giao}} đòi hai quan hệ tương thích khả hợp - cùng {{c4::số thuộc tính}} và cùng {{c5::miền giá trị}} ở vị trí tương ứng. Phép chiếu tự động bỏ bộ trùng khi danh sách chiếu không chứa {{c6::siêu khóa}}.
+```
+
+```cloze
+Nhận diện phép toán qua từ khóa đề: "không / chưa / ngoại trừ" → phép {{c1::trừ (−)}}; "hoặc" → {{c2::hợp (∪)}} hoặc $\vee$ trong $\sigma$; "cả A và B" trên nhiều dòng khác nhau → {{c3::giao (∩)}}; "tất cả / mọi" → {{c4::chia (÷)}}; "tổng / đếm / trung bình theo từng" → {{c5::gom nhóm (ℑ)}}; "tất cả X, kể cả X không có Y" → {{c6::kết ngoài (⟕ ⟖ ⟗)}}.
+```
+
+### Mẫu giải nhanh theo dạng đề
+
+```tabs
+[
+  {"label": "Không / chưa", "content": "**Dạng**: 'X **không** làm / chưa có Y'.\n\n```math\n\\pi_{k}(\\text{tập đầy đủ}) - \\pi_{k}(\\text{tập đang làm})\n```\n\nVd - nhân viên không làm việc:\n\n```math\n\\pi_{MANV}(NHANVIEN) - \\pi_{MANV}(PHANCONG)\n```\n\nVế trái phải là **toàn bộ ứng viên** (bảng NHANVIEN), không phải bảng trung gian - viết ngược chiều là sai."},
+  {"label": "Cả A và B", "content": "**Dạng**: 'tham gia **cả** A **và** B' - mỗi cái là một dòng riêng.\n\n```math\n\\pi_{k}(\\sigma_{\\text{đk} A}(R)) \\cap \\pi_{k}(\\sigma_{\\text{đk} B}(R))\n```\n\nVd - khách đặt cả báo B04 và B05:\n\n```math\n\\pi_{MaKH}(\\sigma_{MaB='B04'}(PHIEUDATBAO)) \\cap \\pi_{MaKH}(\\sigma_{MaB='B05'}(PHIEUDATBAO))\n```\n\n**Không** viết $\\sigma_{MaB='B04' \\wedge MaB='B05'}$ - một bộ chỉ mang một giá trị nên điều kiện luôn sai."},
+  {"label": "Tất cả / mọi", "content": "**Dạng**: 'X làm **tất cả** Y' - phép chia.\n\n```math\n\\pi_{Y, Z}(R) \\div \\pi_{Z}(S)\n```\n\n- $R$: quan hệ 'ai - làm gì' (bị chia)\n- $S$: danh sách yêu cầu phải đủ hết (số chia)\n- Chiếu bỏ **cột thừa** trước khi chia\n\nVd - khách mua tất cả loại báo:\n\n```math\n\\pi_{MaKH, MaB}(PHIEUDATBAO) \\div \\pi_{MaB}(BAO)\n```"},
+  {"label": "Max / Min", "content": "**Cách 1** (thuần phép cơ bản + đổi tên): $\\rho$ tạo 2 bản sao, kết điều kiện $g_1 < g_2$ để lấy các phần tử **bị vượt**, rồi trừ khỏi tập đầy đủ.\n\n**Cách 2** (gọn hơn): tính cực trị bằng $\\Im$ rồi kết bằng:\n\n```math\nBAO \\bowtie_{DonGiaTK = GiaMax} \\Im_{max(DonGiaTK) \\to GiaMax}(BAO)\n```\n\nNhớ đặt tên cột kết quả hàm (`\\to GiaMax`) để viết được điều kiện kết."}
+]
+```
+
+### Checklist tự chấm trước khi thi
+
+- [ ] Viết ra được 5 phép cơ bản và giải thích vì sao các phép khác là "phép suy dẫn"
+- [ ] Tự viết lại được 10 câu bài tập đặt báo mà không xem đáp án
+- [ ] Trace được phép chia $R \div S$ bằng tay theo công thức 2 bước (ứng viên → cặp bị thiếu → loại)
+- [ ] Phân biệt chắc "hoặc" ($\vee$ / $\cup$) vs "cả A và B" ($\cap$) vs "tất cả" ($\div$)
+- [ ] Bọc đúng thứ tự khi chuyển `SELECT ... GROUP BY ... HAVING` sang ĐSQH
+- [ ] Chọn đúng inner/outer join theo từ khóa "kể cả ... không có"
+- [ ] Nhớ so sánh với `null` luôn cho kết quả không-đúng → $\sigma$ loại bộ đó
+- [ ] Dùng các luật tương đương để trả lời "biểu thức nào tối ưu hơn" (lọc sớm - join muộn)
