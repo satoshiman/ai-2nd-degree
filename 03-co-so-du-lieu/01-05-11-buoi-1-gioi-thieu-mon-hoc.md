@@ -64,6 +64,7 @@ date: 2026-11-05
 
 > [!TIP]
 > Đề thi tham khảo năm trước: https://www.facebook.com/share/p/19quK9TJmS/
+> Đề thi cuối kỳ 1 năm học 2023-2024 (UIT): https://www.studocu.vn/vn/document/truong-dai-hoc-cong-nghe-thong-tin-dai-hoc-quoc-gia-thanh-pho-ho-chi-minh/co-so-du-lieu/de-thi-cuoi-ky-1-nh2324-co-so-du-lieu/152350959
 
 > [!WARNING]
 > Trọng tâm đề thi: **Chương 4 - Ngôn ngữ SQL** ra nhiều nhất. Chương 6 (Phụ thuộc hàm, dạng chuẩn) hơi khó - thầy có thể không cho vào đề, hoặc chỉ ở mức cơ bản.
