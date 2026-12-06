@@ -431,6 +431,40 @@ stateDiagram-v2
 
 ![rdt3.0 - mất gói dữ liệu: timeout rồi gửi lại thành công](../assets/rdt3-mat-goi.png)
 
+### Tổng kết các phiên bản rdt
+
+Mỗi phiên bản giải quyết thêm một vấn đề của kênh truyền, kế thừa toàn bộ cơ chế của phiên bản trước:
+
+```mermaid
+mindmap
+  root((rdt))
+    rdt1.0 ✅
+      Kênh hoàn toàn tin cậy
+      Không lỗi bit, không mất gói
+      Chỉ gửi và nhận, không phản hồi
+    rdt2.0 🔧
+      Kênh có lỗi bit
+      Checksum phát hiện lỗi
+      Phản hồi ACK và NAK
+      Stop-and-wait ARQ
+      ⚠️ ACK/NAK có thể bị lỗi
+    rdt2.1 🔢
+      Thêm số thứ tự seq 0/1
+      Phát hiện gói trùng
+      Gói trùng: bỏ, gửi lại ACK
+      ⚠️ Vẫn cần 2 loại phản hồi
+    rdt2.2 🚫
+      Bỏ NAK - NAK-free
+      ACK mang seq gói đúng cuối
+      ACK trùng thay cho NAK
+      ⚠️ Chưa xử lý mất gói
+    rdt3.0 ⏱️
+      Kênh có lỗi và mất gói
+      Timer đếm ngược, timeout thì gửi lại
+      Alternating-bit protocol
+      ⚠️ Hiệu suất rất thấp
+```
+
 ### Hiệu suất của rdt3.0 (stop-and-wait)
 
 - $U_{sender}$ (**utilization**): ==tỉ lệ thời gian truyền của bên gửi== - tức bên gửi bận truyền dữ liệu bao nhiêu % thời gian.
