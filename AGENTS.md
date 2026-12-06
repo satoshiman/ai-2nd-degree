@@ -56,6 +56,7 @@ ai-2nd-degree/
 - **Không** tự tạo quiz (` ```quiz `) trong file buổi học — chỉ tạo khi người dùng yêu cầu.
 - Phần **Ôn tập** (`## Ôn tập` cuối file - flashcard, cloze, tabs, checklist...) cũng **chỉ tạo khi người dùng yêu cầu**, không tự thêm vào file buổi học.
 - `==highlight==` được dùng **tự nhiên trong nội dung bài học** (không giới hạn phần Ôn tập) để đánh dấu ý chính, định nghĩa, công thức cần nhớ - giúp lướt bài và ghi nhớ tốt hơn. Rải vừa phải: chỉ bôi vàng cụm ngắn đáng nhớ, không highlight cả câu dài hay cả đoạn.
+- Trong `<summary>` (khối `<details>`): viết text thuần, **không** dùng style `**strong**`, **không** dùng LaTeX `$...$`. Cần ký hiệu toán thì dùng Unicode (σ, π, ⋈...).
 
 ## Format Markdown mdsvr hỗ trợ
 
@@ -96,6 +97,7 @@ Các field tùy chọn khác: `seoTitle`, `image`, `imageAlt`, `author`, `dateMo
 - Ảnh dùng chung cho repo đặt trong `assets/` ở root; đặt tên file mô tả nội dung (vd `image-classification-cat.png`), không để `image.png`.
 - Mỗi ảnh có alt text tiếng Việt mô tả nội dung + caption nguồn/tác giả/license bên dưới (nếu lấy từ nguồn ngoài — ưu tiên Wikimedia Commons license tự do).
 - Có thể dùng URL ngoài trực tiếp cho ảnh Wikimedia Commons; ảnh do người dùng cung cấp thì lưu vào `assets/` rồi link relative.
+- Khi người dùng yêu cầu **chèn ảnh** vào bài viết: ảnh thường là screenshot với tên generic (`image.png`, `Screenshot ...`) → **đổi tên file cho khớp nội dung ảnh** (slug không dấu, nối bằng `-`, vd `tcp-3-way-handshake.png`) **trước**, rồi mới copy vào `assets/` và chèn vào bài.
 - Khi người dùng gửi **ảnh chụp màn hình (screenshot)**: đọc ảnh, trích xuất dữ liệu/nội dung trong ảnh và đưa vào ghi chú dạng text (bảng, code, công thức...). **Không** lưu hay nhúng ảnh screenshot vào `assets/` hoặc file `.md` trừ khi người dùng yêu cầu.
 
 ### Callout
