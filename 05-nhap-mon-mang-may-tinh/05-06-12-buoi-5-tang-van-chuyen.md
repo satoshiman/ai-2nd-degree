@@ -189,7 +189,7 @@ Bên nhận - cộng dữ liệu nhận được + checksum:
 - D. `11`
 
 <details>
-<summary><strong>Lời giải</strong></summary>
+<summary>Lời giải</summary>
 
 ```text
                 1 0 1 0 1 1 0 0 0 1 0 1 0 0 0 1
@@ -532,7 +532,7 @@ Ví dụ GBN hoạt động (cửa sổ N=4, pkt2 bị mất):
 <details>
 <summary>Đáp án</summary>
 
-GBN dùng ==ACK tích lũy (cumulative ACK)==: ACK4 xác nhận ==tất cả các gói có seq ≤ 4== → thiếu ACK3 không ảnh hưởng. `send_base` trượt tới 5, cửa sổ mới là `[5, 9]` → gửi tiếp 5, 6, 7, 8, 9 → ==đáp án A==.
+GBN dùng ==ACK tích lũy (cumulative ACK)==: ACK4 xác nhận ==tất cả các gói có seq $\leq 4$== → thiếu ACK3 không ảnh hưởng. `send_base` trượt tới 5, cửa sổ mới là `[5, 9]` → gửi tiếp 5, 6, 7, 8, 9 → ==đáp án A==.
 
 </details>
 

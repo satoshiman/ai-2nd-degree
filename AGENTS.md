@@ -56,7 +56,7 @@ ai-2nd-degree/
 - **Không** tự tạo quiz (` ```quiz `) trong file buổi học — chỉ tạo khi người dùng yêu cầu.
 - Phần **Ôn tập** (`## Ôn tập` cuối file - flashcard, cloze, tabs, checklist...) cũng **chỉ tạo khi người dùng yêu cầu**, không tự thêm vào file buổi học.
 - `==highlight==` được dùng **tự nhiên trong nội dung bài học** (không giới hạn phần Ôn tập) để đánh dấu ý chính, định nghĩa, công thức cần nhớ - giúp lướt bài và ghi nhớ tốt hơn. Rải vừa phải: chỉ bôi vàng cụm ngắn đáng nhớ, không highlight cả câu dài hay cả đoạn.
-- Trong `<summary>` (khối `<details>`): viết text thuần, **không** dùng style `**strong**`, **không** dùng LaTeX `$...$`. Cần ký hiệu toán thì dùng Unicode (σ, π, ⋈...).
+- Trong `<summary>` (khối `<details>`): inline markdown (`` `code` ``, link...) và LaTeX `$...$` render bình thường từ mdsvr 2.9.1 (fix [#65](https://github.com/satoshiman/mdsvr/issues/65), [#70](https://github.com/satoshiman/mdsvr/issues/70)). Title render ở weight thường và `**strong**` bên trong không tăng độ đậm (fix [#66](https://github.com/satoshiman/mdsvr/issues/66)) - không dùng `**` để nhấn mạnh trong `<summary>`.
 
 ## Format Markdown mdsvr hỗ trợ
 
@@ -182,7 +182,7 @@ Syntax các block (mdsvr 2.9.0+):
 
 Quy tắc LaTeX trong learning blocks (đã kiểm chứng bằng `npm run export`):
 
-- **Render được** `$...$` và ` ```math `: trong `front`/`back` của flashcard, trong `content` của tabs, trong passage của ` ```cloze ` (ngoài marker).
-- **Không render** bên trong marker `{{cN::...}}` và bên trong `==highlight==` - hai chỗ này hiển thị text thuần, phải dùng ký hiệu Unicode (σ, π, ⋈, ÷, ∩...) thay LaTeX.
+- **Render được** `$...$` và ` ```math `: trong `front`/`back` của flashcard, trong `content` của tabs, trong passage của ` ```cloze `.
+- Từ mdsvr 2.9.1, inline markdown + `$...$` cũng render bên trong marker `{{cN::...}}` (cloze scan brace-aware - đáp án chứa `}` như `$R_{starve}$` không bị cắt sớm, fix [#67](https://github.com/satoshiman/mdsvr/issues/67)) và bên trong `==highlight==` (fix [#72](https://github.com/satoshiman/mdsvr/issues/72); `` `code` `` trong highlight mất nền riêng để mark liền mạch).
 - JSON strict trong `flashcard`/`tabs`: escape backslash gấp đôi - `\\sigma`, `\\pi`, `\\bowtie`, `\\Im`...
 - Verify LaTeX render đúng: `npm run export` rồi grep `class="katex"` trong `_html/public/.../index.html`.

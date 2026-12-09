@@ -1289,7 +1289,7 @@ $$\pi_{MaKH,\ MaB}\big(\sigma_{Year(NgayDat)=2015}(PHIEUDATBAO)\big) \div \pi_{M
 
 Phần này gom lại những ý cần **nhớ lâu** của buổi 3 - đọc nhanh trước khi thi rồi tự kiểm bằng flashcard và bài điền khuyết bên dưới.
 
-Ba câu chốt chương: ==σ lọc dòng, π lọc cột==; ==mọi phép khác đều suy ra từ σ, π, ×, −, ∪==; và ==từ khóa của đề quyết định phép toán==.
+Ba câu chốt chương: ==$\sigma$ lọc dòng, $\pi$ lọc cột==; ==mọi phép khác đều suy ra từ $\sigma$, $\pi$, $\times$, $-$, $\cup$==; và ==từ khóa của đề quyết định phép toán==.
 
 ### Flashcards: khái niệm cốt lõi
 
@@ -1321,11 +1321,11 @@ Nhấn vào từng ô trống để lật đáp án, hoặc "Reveal all" để h
 ```
 
 ```cloze
-Phép giao là phép suy dẫn: $R \cap S = R -$ {{c1::(R − S)}}. Phép kết cũng là phép suy dẫn: $R \bowtie_\theta S =$ {{c2::σ_θ(R × S)}}. Ba phép {{c3::trừ, hợp, giao}} đòi hai quan hệ tương thích khả hợp - cùng {{c4::số thuộc tính}} và cùng {{c5::miền giá trị}} ở vị trí tương ứng. Phép chiếu tự động bỏ bộ trùng khi danh sách chiếu không chứa {{c6::siêu khóa}}.
+Phép giao là phép suy dẫn: $R \cap S = R -$ {{c1::$(R - S)$}}. Phép kết cũng là phép suy dẫn: $R \bowtie_\theta S =$ {{c2::$\sigma_\theta(R \times S)$}}. Ba phép {{c3::trừ, hợp, giao}} đòi hai quan hệ tương thích khả hợp - cùng {{c4::số thuộc tính}} và cùng {{c5::miền giá trị}} ở vị trí tương ứng. Phép chiếu tự động bỏ bộ trùng khi danh sách chiếu không chứa {{c6::siêu khóa}}.
 ```
 
 ```cloze
-Nhận diện phép toán qua từ khóa đề: "không / chưa / ngoại trừ" → phép {{c1::trừ (−)}}; "hoặc" → {{c2::hợp (∪)}} hoặc $\vee$ trong $\sigma$; "cả A và B" trên nhiều dòng khác nhau → {{c3::giao (∩)}}; "tất cả / mọi" → {{c4::chia (÷)}}; "tổng / đếm / trung bình theo từng" → {{c5::gom nhóm (ℑ)}}; "tất cả X, kể cả X không có Y" → {{c6::kết ngoài (⟕ ⟖ ⟗)}}.
+Nhận diện phép toán qua từ khóa đề: "không / chưa / ngoại trừ" → phép {{c1::trừ $(-)$}}; "hoặc" → {{c2::hợp $(\cup)$}} hoặc $\vee$ trong $\sigma$; "cả A và B" trên nhiều dòng khác nhau → {{c3::giao $(\cap)$}}; "tất cả / mọi" → {{c4::chia $(\div)$}}; "tổng / đếm / trung bình theo từng" → {{c5::gom nhóm $(\Im)$}}; "tất cả X, kể cả X không có Y" → {{c6::kết ngoài (⟕ ⟖ ⟗)}}.
 ```
 
 ### Mẫu giải nhanh theo dạng đề
