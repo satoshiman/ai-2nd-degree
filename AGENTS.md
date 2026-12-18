@@ -52,6 +52,7 @@ ai-2nd-degree/
 
 - Ghi chú bằng **tiếng Việt**, dùng Markdown.
 - Ngôn ngữ trong giao tiếp với người dùng: tiếng Việt.
+- **Không validate** (`npm run validate`, `npm run export`, hay lệnh kiểm tra tương tự) **khi chưa có yêu cầu từ user** — chỉ chạy khi người dùng yêu cầu rõ ràng.
 - Thuật ngữ kỹ thuật: ghi dạng `Tiếng Việt (English)` — vd: `Học máy (Machine Learning)`, `Lan truyền ngược (Backpropagation)`. Từ thông dụng viết luôn tiếng Anh — vd: `linear regression`, `gradient descent`.
 - **Không** tự tạo quiz (` ```quiz `) trong file buổi học — chỉ tạo khi người dùng yêu cầu.
 - Phần **Ôn tập** (`## Ôn tập` cuối file - flashcard, cloze, tabs, checklist...) cũng **chỉ tạo khi người dùng yêu cầu**, không tự thêm vào file buổi học.
