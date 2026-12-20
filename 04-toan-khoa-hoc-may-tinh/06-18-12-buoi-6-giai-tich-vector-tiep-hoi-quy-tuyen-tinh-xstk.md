@@ -56,12 +56,12 @@ trong đó $M_{ij}$ là định thức con khi bỏ hàng $i$, cột $j$ (nhỏ 
 
 - **Khử Gauss (Gaussian elimination)** — nhanh hơn cho ma trận lớn: biến đổi sơ cấp trên hàng đưa $A$ về ma trận tam giác, rồi lấy tích đường chéo.
 
-| Phép biến đổi hàng | Ảnh hưởng lên định thức |
-|---|---|
-| Đổi chỗ hai hàng | Đổi dấu ($\det \to -\det$) |
-| Nhân một hàng với $k \neq 0$ | Nhân định thức với $k$ |
-| Cộng bội một hàng vào hàng khác | Không thay đổi |
-| Ma trận tam giác (trên/dưới) | Bằng tích các phần tử đường chéo |
+| Phép biến đổi hàng              | Ảnh hưởng lên định thức          |
+| ------------------------------- | -------------------------------- |
+| Đổi chỗ hai hàng                | Đổi dấu ($\det \to -\det$)       |
+| Nhân một hàng với $k \neq 0$    | Nhân định thức với $k$           |
+| Cộng bội một hàng vào hàng khác | Không thay đổi                   |
+| Ma trận tam giác (trên/dưới)    | Bằng tích các phần tử đường chéo |
 
 **Ví dụ (ma trận tam giác trên):**
 
@@ -150,6 +150,8 @@ Giải ra được ==$\lambda = -7$ hoặc $\lambda = 6$==.
 
 > [!TIP]
 > Xem chi tiết thêm ở [buổi 2](./02-06-11-buoi-2-tong-quan-machine-learning) (mục 6) và [buổi 5](./05-11-12-buoi-5-hinh-chieu-tri-rieng-vector-rieng-ma-tran-xac-dinh-duong-giai-tich-vector).
+>
+> Trang tương tác trực quan: [Trị riêng và vector riêng: nhìn bằng mắt](./assets/tri-rieng-vector-rieng-dau-ma-tran.html) — kéo vector để thấy $A\mathbf{v}$ đổi hướng/thay đổi độ dài ra sao, và kéo ma trận đối xứng để xem dạng toàn phương $x^T S x$ cùng dấu của ma trận (xác định dương / âm / không xác định).
 
 </details>
 
@@ -161,12 +163,12 @@ Ma trận $A$ được gọi là **xác định dương** (positive definite) / 
 2. $A$ là ma trận đối xứng, tức $A = A^T$.
 3. $\forall x \neq \theta,\ x \in \mathbb{R}^n$, dấu của dạng toàn phương $x^T A x$ thỏa mãn điều kiện tương ứng:
 
-| Loại ma trận | Điều kiện với $x \neq 0$ |
-|---|---|
-| Xác định dương (positive definite) | $x^T A x > 0$ |
-| Bán xác định dương (positive semi-definite) | $x^T A x \geq 0$ |
-| Xác định âm (negative definite) | $x^T A x < 0$ |
-| Bán xác định âm (negative semi-definite) | $x^T A x \leq 0$ |
+| Loại ma trận                                | Điều kiện với $x \neq 0$ |
+| ------------------------------------------- | ------------------------ |
+| Xác định dương (positive definite)          | $x^T A x > 0$            |
+| Bán xác định dương (positive semi-definite) | $x^T A x \geq 0$         |
+| Xác định âm (negative definite)             | $x^T A x < 0$            |
+| Bán xác định âm (negative semi-definite)    | $x^T A x \leq 0$         |
 
 > [!NOTE]
 > Điểm khác biệt duy nhất giữa "xác định" và "bán xác định" là **dấu bất đẳng thức**: bản đầy đủ yêu cầu **nghiêm ngặt** ($>$, $<$), bản bán cho phép **dấu bằng** ($\geq$, $\leq$), tức tồn tại $x \neq 0$ làm dạng toàn phương bằng 0.
@@ -188,13 +190,13 @@ Ma trận $A$ được gọi là **xác định dương** (positive definite) / 
 
 Đây là phương pháp nhanh và phổ biến nhất: tính các trị riêng $\lambda_1, \lambda_2, \dots, \lambda_n$ của $A$ rồi nhìn dấu của chúng.
 
-| Loại ma trận | Điều kiện về trị riêng |
-|---|---|
-| Xác định dương (positive definite) | Tất cả trị riêng **dương** ($\lambda_i > 0$) |
-| Bán xác định dương (positive semi-definite) | Tất cả trị riêng **không âm** ($\lambda_i \geq 0$) |
-| Xác định âm (negative definite) | Tất cả trị riêng **âm** ($\lambda_i < 0$) |
-| Bán xác định âm (negative semi-definite) | Tất cả trị riêng **không dương** ($\lambda_i \leq 0$) |
-| Không xác định (indefinite) | Có cả trị riêng **dương và âm** |
+| Loại ma trận                                | Điều kiện về trị riêng                                |
+| ------------------------------------------- | ----------------------------------------------------- |
+| Xác định dương (positive definite)          | Tất cả trị riêng **dương** ($\lambda_i > 0$)          |
+| Bán xác định dương (positive semi-definite) | Tất cả trị riêng **không âm** ($\lambda_i \geq 0$)    |
+| Xác định âm (negative definite)             | Tất cả trị riêng **âm** ($\lambda_i < 0$)             |
+| Bán xác định âm (negative semi-definite)    | Tất cả trị riêng **không dương** ($\lambda_i \leq 0$) |
+| Không xác định (indefinite)                 | Có cả trị riêng **dương và âm**                       |
 
 > [!NOTE]
 > Trị riêng có thể là số thực hoặc phức. Với ma trận đối xứng thì trị riêng luôn là số thực, nên bảng trên áp dụng trực tiếp.
@@ -222,12 +224,11 @@ $$A_j = \begin{vmatrix} a_{11} & a_{12} & \cdots & a_{1j} \\ a_{21} & a_{22} & \
 > [!NOTE]
 > Với ma trận $2 \times 2$: $A_1 = a_{11}$ và $A_2 = \det(A)$. Do đó xác định dương $\iff a_{11} > 0$ và $\det(A) > 0$; xác định âm $\iff a_{11} < 0$ và $\det(A) > 0$ (vì $(-1)^2 = +1$).
 
-**Ví dụ.** Xác định tính xác định dấu của
+**Ví dụ** (làm theo hướng đơn giản của slide: áp tiêu chuẩn Sylvester trực tiếp lên $A$). Xác định tính xác định dấu của
 
 $$A = \begin{pmatrix} 6 & 5 & 12 \\ 5 & 19 & 0 \\ 12 & 3 & 7 \end{pmatrix}$$
 
-- **Điều kiện đối xứng:** $A$ là ma trận vuông nhưng ==không đối xứng== vì $a_{23} = 0 \neq 3 = a_{32}$. Theo định nghĩa, ma trận xác định dương/âm phải là ma trận đối xứng, nên $A$ không đủ điều kiện phân loại trực tiếp; dạng toàn phương $x^T A x$ chỉ phụ thuộc phần đối xứng $S = \dfrac{A + A^T}{2}$.
-- **Thử Test 2 — các định thức con chính của $A$:**
+- **Tính các định thức con chính của $A$:**
 
 $$A_1 = 6 > 0$$
 
@@ -235,7 +236,74 @@ $$A_2 = \begin{vmatrix} 6 & 5 \\ 5 & 19 \end{vmatrix} = 6 \cdot 19 - 5 \cdot 5 =
 
 $$\begin{aligned} A_3 = \det(A) &= 6(19 \cdot 7 - 0 \cdot 3) - 5(5 \cdot 7 - 0 \cdot 12) + 12(5 \cdot 3 - 19 \cdot 12) \\ &= 798 - 175 - 2556 = -1933 < 0 \end{aligned}$$
 
-- **Kết luận:** $A_3 < 0$ nên $A$ ==không xác định dương== (cũng không bán xác định dương); $A_1 = 6 > 0$ nên cũng ==không xác định âm==. Ma trận là ==không xác định (indefinite)==. Với phần đối xứng $S = \frac{A + A^T}{2}$, $\operatorname{tr}(S) = 32 > 0$ và $\det(S) = -\frac{3893}{2} < 0$, nên $S$ có cả trị riêng dương lẫn âm.
+- **Kết luận:** $A_3 < 0$ nên không phải mọi $A_j$ đều dương $\implies$ $A$ ==không xác định dương== (cũng không phải bán xác định dương); $A_1 = 6 > 0$ nên dấu không xen kẽ bắt đầu bằng âm $\implies$ $A$ ==không xác định âm==. Vậy $A$ là ==không xác định (indefinite)==.
+
+> [!NOTE]
+> Slide áp tiêu chuẩn Sylvester thẳng lên $A$ mà không kiểm tra tính đối xứng, dù ví dụ này $a_{23} = 0 \neq 3 = a_{32}$ (không đối xứng). Ghi chú bám theo cách làm đơn giản của slide; cách xử lý chặt chẽ hơn về lý thuyết nằm ở khối mở rộng cuối mục.
+
+### Sơ đồ quyết định: phân loại ma trận xác định dấu
+
+Sơ đồ theo hướng đơn giản của slide — áp tiêu chuẩn Sylvester (hoặc xét dấu trị riêng) trực tiếp lên $A$, không xét điều kiện đối xứng:
+
+```mermaid
+flowchart LR
+    A["Ma trận A cấp n × n"] --> D{"Chọn cách kiểm tra"}
+    D -- "theo trị riêng" --> E["Giải phương trình đặc trưng<br/>det của A − λI bằng 0"]
+    D -- "theo định thức con chính<br/>tiêu chuẩn Sylvester" --> F["Tính A₁, A₂, …, Aₙ<br/>các góc trên-trái"]
+    E --> G{"Dấu của các trị riêng λᵢ"}
+    G -- "mọi λ dương" --> P["Xác định dương ✅"]
+    G -- "mọi λ không âm<br/>có λ bằng 0" --> PS["Bán xác định dương ✅"]
+    G -- "mọi λ âm" --> N["Xác định âm ✅"]
+    G -- "mọi λ không dương<br/>có λ bằng 0" --> NS["Bán xác định âm ✅"]
+    G -- "vừa dương vừa âm" --> I["Không xác định<br/>điểm yên ngựa ❌"]
+    F --> H{"Dấu của A₁, …, Aₙ"}
+    H -- "mọi Aⱼ dương" --> P
+    H -- "đan dấu, bắt đầu A₁ âm" --> N
+    H -- "một số Aⱼ dương<br/>còn lại bằng 0" --> PS
+    H -- "còn lại" --> I
+```
+
+> [!TIP]
+> Đọc sơ đồ: chọn cách kiểm tra (trị riêng hoặc định thức con chính) rồi ==nhìn dấu để ra kết luận==. Với ma trận $2 \times 2$ hoặc $3 \times 3$ thì Sylvester nhanh hơn; với ma trận lớn hoặc đã có sẵn trị riêng thì xét dấu $\lambda_i$ trực tiếp.
+
+<details>
+<summary>Cách chặt chẽ hơn (ngoài slide): điều kiện đối xứng và phần đối xứng $S$</summary>
+
+Theo định nghĩa, ma trận xác định dấu phải là **ma trận đối xứng** ($A = A^T$). Nếu $A$ không đối xứng thì không phân loại trực tiếp được; dạng toàn phương $x^T A x$ chỉ phụ thuộc ==phần đối xứng== (symmetric part):
+
+$$S = \frac{A + A^T}{2}$$
+
+vì $x^T A x = x^T S x$ với mọi $x$. Với ví dụ trên, $A$ không đối xứng ($a_{23} = 0 \neq 3 = a_{32}$), $\operatorname{tr}(S) = 32 > 0$ và $\det(S) = -\frac{3893}{2} < 0$, nên $S$ có cả trị riêng dương lẫn âm $\implies$ không xác định. Kết luận cuối cùng vẫn trùng với cách làm đơn giản ở trên.
+
+Sơ đồ đầy đủ: kiểm tra điều kiện tiên quyết (vuông, đối xứng) → chọn một trong hai cách kiểm tra (trị riêng hoặc định thức con chính) → nhìn dấu để ra kết luận.
+
+```mermaid
+flowchart LR
+    A["Ma trận A cấp n × n"] --> B{"A có vuông?"}
+    B -- "không" --> X1["Không xét được<br/>tính xác định dấu"]
+    B -- "có" --> C{"A đối xứng?<br/>A = Aᵀ"}
+    C -- "không" --> C1["Lấy phần đối xứng<br/>S = 0.5 × A + Aᵀ<br/>rồi xét S"]
+    C1 --> D
+    C -- "có" --> D{"Chọn cách kiểm tra"}
+    D -- "theo trị riêng" --> E["Giải phương trình đặc trưng<br/>det của A − λI bằng 0"]
+    D -- "theo định thức con chính<br/>tiêu chuẩn Sylvester" --> F["Tính A₁, A₂, …, Aₙ<br/>các góc trên-trái"]
+    E --> G{"Dấu của các trị riêng λᵢ"}
+    G -- "mọi λ dương" --> P["Xác định dương ✅"]
+    G -- "mọi λ không âm<br/>có λ bằng 0" --> PS["Bán xác định dương ✅"]
+    G -- "mọi λ âm" --> N["Xác định âm ✅"]
+    G -- "mọi λ không dương<br/>có λ bằng 0" --> NS["Bán xác định âm ✅"]
+    G -- "vừa dương vừa âm" --> I["Không xác định<br/>điểm yên ngựa ❌"]
+    F --> H{"Dấu của A₁, …, Aₙ"}
+    H -- "mọi Aⱼ dương" --> P
+    H -- "đan dấu, bắt đầu A₁ âm" --> N
+    H -- "có Aⱼ bằng 0<br/>phần còn lại dương" --> PS
+    H -- "dấu hỗn hợp khác" --> I
+```
+
+> [!TIP]
+> Đọc sơ đồ theo hai câu hỏi: ==ma trận có hợp lệ để phân loại không== (vuông, đối xứng) và ==dấu của đại lượng kiểm tra ra sao== (trị riêng hoặc định thức con chính).
+
+</details>
 
 ### Trị riêng lúc dương lúc âm kết luận gì?
 
@@ -254,12 +322,12 @@ Chỉ cần một $\lambda_i > 0$ (chọn $x$ theo vector riêng đó → giá t
 
 Phân biệt 3 trường hợp theo dấu trị riêng:
 
-| Trị riêng | Loại ma trận | Ý nghĩa tại điểm tới hạn |
-|---|---|---|
-| Tất cả $> 0$ | Xác định dương | Cực tiểu địa phương |
-| Tất cả $< 0$ | Xác định âm | Cực đại địa phương |
-| Có cả $> 0$ và $< 0$ | Không xác định (indefinite) | Điểm yên ngựa |
-| Tất cả $\geq 0$ (có số $= 0$) | Nửa xác định dương | Cần xét bậc cao hơn (suy biến) |
+| Trị riêng                     | Loại ma trận                | Ý nghĩa tại điểm tới hạn       |
+| ----------------------------- | --------------------------- | ------------------------------ |
+| Tất cả $> 0$                  | Xác định dương              | Cực tiểu địa phương            |
+| Tất cả $< 0$                  | Xác định âm                 | Cực đại địa phương             |
+| Có cả $> 0$ và $< 0$          | Không xác định (indefinite) | Điểm yên ngựa                  |
+| Tất cả $\geq 0$ (có số $= 0$) | Nửa xác định dương          | Cần xét bậc cao hơn (suy biến) |
 
 ## Giải tích vector: hàm nhiều biến và gradient
 

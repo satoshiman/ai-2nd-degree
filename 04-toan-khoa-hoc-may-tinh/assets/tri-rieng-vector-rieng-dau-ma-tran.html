@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trị riêng, vector riêng và dấu của ma trận</title>
+<meta name="claude:search" content="Trang tương tác tiếng Việt giúp hiểu trị riêng và vector riêng của ma trận 2x2 bằng cách kéo một vector và xem phép biến đổi, kèm phần xác định dấu ma trận đối xứng (xác định dương, âm, không xác định) với bản đồ nhiệt dạng toàn phương. Giống một bài giảng đại số tuyến tính trực quan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>window.MathJax={startup:{typeset:false},svg:{fontCache:'none'},options:{enableMenu:false,enableAssistiveMml:false}}</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#dcdcd4;--v:#2563eb;--av:#e0670a;--eg:#15803d;--grid:#c9c9c0;--grid2:#8a8a80;--pos:#e99628;--neg:#4682e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#eeeee8;--mut:#a3a39b;--card:#1f1f1d;--bd:#3a3a36;--v:#6ea0ff;--av:#ff9a4d;--eg:#4ade80;--grid:#3a3a36;--grid2:#7d7d74}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#eeeee8;--mut:#a3a39b;--card:#1f1f1d;--bd:#3a3a36;--v:#6ea0ff;--av:#ff9a4d;--eg:#4ade80;--grid:#3a3a36;--grid2:#7d7d74}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.6em 0 .4em}
+p{margin:.4em 0}.mut{color:var(--mut);font-size:.92rem}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+canvas{width:100%;max-width:420px;height:auto;touch-action:none;border:1px solid var(--bd);border-radius:10px;background:var(--card);display:block}
+.ctl{flex:1 1 280px;min-width:260px}
+.sl{display:grid;grid-template-columns:2.2em 1fr 3em;gap:8px;align-items:center;margin:4px 0}
+.sl input{width:100%}.sl output{font-variant-numeric:tabular-nums;text-align:right}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:5px 10px;margin:3px 3px 0 0;cursor:pointer}
+button:hover{border-color:var(--fg)}
+.mat{font-family:ui-monospace,Menlo,Consolas,monospace}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;border:1px solid var(--bd);font-weight:600}
+.ok{color:var(--eg)}.v{color:var(--v)}.av{color:var(--av)}.eg{color:var(--eg)}
+.leg span{display:inline-block;margin-right:12px}
+.tex{overflow-x:auto;overflow-y:hidden;max-width:100%;text-align:center}mjx-assistive-mml{display:none!important}mjx-container{margin:.2em 0!important}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Trị riêng và vector riêng: nhìn bằng mắt</h1>
+<p class="mut">Ma trận 2×2 biến đổi cả mặt phẳng. Phần 1: tìm những vector không bị đổi hướng. Phần 2: xác định dấu của ma trận đối xứng.</p>
+
+<h2>0. Các khái niệm nền: là gì và để làm gì</h2>
+<div class="card">
+<p><b>Ma trận A (phép biến đổi tuyến tính).</b> Bảng số biểu diễn một phép biến đổi: nhận vector <span class="tex" data-d="0" data-tex="\mathbf x"></span> và trả về <span class="tex" data-d="0" data-tex="A\mathbf x"></span>. Cột thứ nhất là ảnh của <span class="tex" data-d="0" data-tex="\mathbf e_1=(1,0)^{\top}"></span>, cột thứ hai là ảnh của <span class="tex" data-d="0" data-tex="\mathbf e_2=(0,1)^{\top}"></span>. Dùng để mô tả xoay, co giãn, cắt, chiếu; trong ML, mỗi lớp tuyến tính của mạng nơ-ron chính là một ma trận.</p>
+<p><b>Vector riêng và trị riêng.</b> Vector riêng là phương mà A chỉ kéo giãn chứ không xoay, trị riêng λ là hệ số kéo giãn đó. Tìm chúng để biết "trục chính" của phép biến đổi, và để biến việc phức tạp thành đơn giản: nếu <span class="tex" data-d="0" data-tex="A\mathbf v=\lambda\mathbf v"></span> thì <span class="tex" data-d="0" data-tex="A^n\mathbf v=\lambda^n\mathbf v"></span>. Nhờ vậy ta chéo hóa được <span class="tex" data-d="0" data-tex="A=PDP^{-1}"></span> (D là ma trận chéo các trị riêng) để tính lũy thừa, xét sự ổn định (|λ| lớn hay nhỏ hơn 1), hay phân tích hướng quan trọng của dữ liệu.</p>
+<p><b>Ma trận đối xứng S.</b> Là ma trận thỏa <span class="tex" data-d="0" data-tex="S=S^{\top}"></span>. Chúng có tính chất rất đẹp (định lý phổ): mọi trị riêng đều thực, các vector riêng vuông góc với nhau, và <span class="tex" data-d="0" data-tex="S=Q\Lambda Q^{\top}"></span> với Q là ma trận trực chuẩn. Phần 2 dùng S vì khi đó dấu của ma trận đọc thẳng được từ dấu của các trị riêng.</p>
+<p><b>Dấu của ma trận (xác định dương, âm...).</b> Xét dạng toàn phương <span class="tex" data-d="0" data-tex="f(\mathbf x)=\mathbf x^{\top}S\mathbf x"></span>. Nếu <span class="tex" data-d="0" data-tex="f\gt0"></span> với mọi <span class="tex" data-d="0" data-tex="\mathbf x\neq\mathbf 0"></span> thì S xác định dương (<span class="tex" data-d="0" data-tex="S\succ0"></span>); nếu <span class="tex" data-d="0" data-tex="f\ge0"></span> thì nửa xác định dương; tương tự cho âm; nếu f có cả dấu dương lẫn âm thì không xác định. Tìm dấu để biết mặt <span class="tex" data-d="0" data-tex="f"></span> có dạng cái bát (có cực tiểu), cái bát úp (có cực đại) hay yên ngựa (không có cực trị).</p>
+<p><b>Tiêu chuẩn Sylvester.</b> Cách kiểm tra xác định dương mà không cần tính trị riêng: S xác định dương khi và chỉ khi mọi định thức con chính <span class="tex" data-d="0" data-tex="\Delta_k"></span> (định thức của khối k×k góc trên bên trái) đều dương. Với 2×2 là <span class="tex" data-d="0" data-tex="\Delta_1=p\gt0"></span> và <span class="tex" data-d="0" data-tex="\Delta_2=\det S\gt0"></span>. Với xác định âm, dấu các <span class="tex" data-d="0" data-tex="\Delta_k"></span> đan xen bắt đầu từ âm (<span class="tex" data-d="0" data-tex="\Delta_1\lt0,\ \Delta_2\gt0"></span>). Dùng khi ma trận lớn, tính trị riêng tốn kém.</p>
+</div>
+<h2>1. Vector riêng là gì?</h2>
+<div class="tex" data-tex="A\mathbf v=\lambda\mathbf v\iff(A-\lambda I)\mathbf v=\mathbf 0\ \Rightarrow\ \det(A-\lambda I)=0,\qquad \mathbf v\neq\mathbf 0"></div>
+<p>Kéo đầu mũi tên <b class="v">xanh (v)</b> trên hình. Mũi tên <b class="av">cam (Av)</b> là ảnh của nó sau khi nhân với A. Khi hai mũi tên cùng nằm trên một đường thẳng qua gốc, v chính là vector riêng, và Av = λv (λ là tỉ lệ co giãn, âm nghĩa là bị lật chiều).</p>
+<div class="row">
+ <div style="flex:0 1 420px;width:100%"><canvas id="c1" width="420" height="420"></canvas></div>
+ <div class="ctl card">
+  <div id="texA" class="tex"></div>
+  <div class="sl"><label>a</label><input type="range" id="a" min="-3" max="3" step="0.1" value="2"><output></output></div>
+  <div class="sl"><label>b</label><input type="range" id="b" min="-3" max="3" step="0.1" value="1"><output></output></div>
+  <div class="sl"><label>c</label><input type="range" id="c" min="-3" max="3" step="0.1" value="1"><output></output></div>
+  <div class="sl"><label>d</label><input type="range" id="d" min="-3" max="3" step="0.1" value="2"><output></output></div>
+  <div>
+   <button data-p="2,1,1,2">Đối xứng</button><button data-p="2,0,0,0.5">Co giãn</button><button data-p="1,1,0,1">Cắt (shear)</button><button data-p="0,-1,1,0">Xoay 90°</button><button data-p="1,0,0,1">Đơn vị I</button>
+  </div>
+  <div class="sl" style="grid-template-columns:auto 1fr 3em"><label>Biến đổi dần I → A</label><input type="range" id="t" min="0" max="1" step="0.01" value="1"><output></output></div>
+  <button id="sweep">▶ Quét v quanh vòng tròn</button>
+  <div id="texV" class="tex"></div><p id="badge1"></p>
+  <div id="texE" class="tex"></div>
+ </div>
+</div>
+<p class="mut">Đường nét đứt <span class="eg">xanh lá</span> là phương của vector riêng. Đường cong cam là ảnh của đường tròn đơn vị, nó bị kéo dài nhiều nhất và ít nhất đúng theo các phương này khi A đối xứng.</p>
+
+<h2>2. Xác định dấu của ma trận</h2>
+<div class="tex" data-tex="\begin{gathered}f(\mathbf x)=\mathbf x^{\top}S\mathbf x,\qquad S=Q\Lambda Q^{\top}\\[4pt]\Rightarrow\ f=\lambda_1y_1^2+\lambda_2y_2^2,\qquad \mathbf y=Q^{\top}\mathbf x\end{gathered}"></div>
+<p>Với ma trận đối xứng S = [ p q ; q r ], xét hàm f(x) = xᵀSx. Dấu của f trên mọi x ≠ 0 chính là dấu của S, và nó được quyết định bởi dấu của các trị riêng. Kéo điểm <b class="v">xanh</b> để thử.</p>
+<div class="row">
+ <div style="flex:0 1 420px;width:100%"><canvas id="c2" width="420" height="420"></canvas></div>
+ <div class="ctl card">
+  <div id="texS" class="tex"></div>
+  <div class="sl"><label>p</label><input type="range" id="p" min="-3" max="3" step="0.1" value="2"><output></output></div>
+  <div class="sl"><label>q</label><input type="range" id="q" min="-3" max="3" step="0.1" value="1"><output></output></div>
+  <div class="sl"><label>r</label><input type="range" id="r" min="-3" max="3" step="0.1" value="2"><output></output></div>
+  <div>
+   <button data-s="2,1,2">Xác định dương</button><button data-s="-2,1,-2">Xác định âm</button><button data-s="1,2,1">Không xác định</button><button data-s="1,1,1">Nửa xác định dương</button>
+  </div>
+  <p class="leg" style="margin-top:8px"><span><i class="sw" style="background:var(--pos)"></i>f &gt; 0 (+)</span><span><i class="sw" style="background:var(--neg)"></i>f &lt; 0 (−)</span><span>nhạt: f gần 0</span></p>
+  <p id="cls"></p>
+  <div id="texF" class="tex"></div><div id="texF2" class="tex"></div>
+ </div>
+</div>
+<p class="mut">Cách kiểm tra nhanh (trị riêng và tiêu chuẩn Sylvester):</p>
+<div class="tex" data-tex="\begin{aligned}S\succ0&amp;\iff\lambda_1,\lambda_2\gt0\iff p\gt0,\ \det S\gt0\\S\prec0&amp;\iff\lambda_1,\lambda_2\lt0\iff p\lt0,\ \det S\gt0\\\lambda_1\lambda_2\lt0&amp;\iff\det S\lt0\ \Rightarrow\ \text{không xác định (yên ngựa)}\end{aligned}"></div>
+<h2>3. A và S liên hệ với nhau thế nào?</h2>
+<div class="card">
+<p>S là trường hợp đặc biệt của A: ma trận A ở Phần 1 trở thành S khi <span class="tex" data-d="0" data-tex="b=c"></span>. Hãy thử nút "Đối xứng" và so với "Cắt" hay "Xoay 90°" ở Phần 1: với A đối xứng, hai phương riêng vuông góc và trị riêng luôn thực; với A tổng quát thì vector riêng có thể không vuông góc, chỉ có một phương, hoặc không có phương thực nào.</p>
+<p>Từ một A bất kỳ, ta luôn tạo được ma trận đối xứng để áp dụng Phần 2:</p>
+<div class="tex" data-tex="\begin{gathered}\mathbf x^{\top}A\mathbf x=\mathbf x^{\top}\tfrac{A+A^{\top}}{2}\mathbf x\\[4pt]A^{\top}A\succeq0,\qquad \lambda_i(A^{\top}A)=\sigma_i^2\end{gathered}"></div>
+<p>Dòng đầu: dạng toàn phương của A chỉ phụ thuộc phần đối xứng của nó. Dòng hai: <span class="tex" data-d="0" data-tex="A^{\top}A"></span> luôn đối xứng và nửa xác định dương, trị riêng của nó là bình phương các giá trị suy biến <span class="tex" data-d="0" data-tex="\sigma_i"></span> của A (nền tảng của SVD).</p>
+</div>
+<h2>4. Ứng dụng trong Machine Learning</h2>
+<div class="card">
+<ul>
+<li><b>PCA.</b> Ma trận hiệp phương sai Σ là đối xứng, nửa xác định dương. Vector riêng của Σ là các hướng chính của dữ liệu, trị riêng là phương sai dọc hướng đó; giữ vài hướng lớn nhất để giảm chiều.</li>
+<li><b>Tối ưu và Hessian.</b> Tại điểm dừng (<span class="tex" data-d="0" data-tex="\nabla f=0"></span>), Hessian H xác định dương ⇒ cực tiểu, xác định âm ⇒ cực đại (ví dụ khi cực đại hóa kỳ vọng phần thưởng trong policy gradient), không xác định ⇒ điểm yên ngựa, rất phổ biến khi huấn luyện mạng sâu.</li>
+<li><b>Tốc độ học và điều kiện số.</b> Với hàm toàn phương, gradient descent chỉ hội tụ khi <span class="tex" data-d="0" data-tex="\eta\lt 2/\lambda_{\max}"></span>; tỉ số <span class="tex" data-d="0" data-tex="\lambda_{\max}/\lambda_{\min}"></span> càng lớn, mặt hàm càng hẹp dài và hội tụ càng chậm.</li>
+<li><b>Hồi quy tuyến tính và ridge.</b> Nghiệm cần <span class="tex" data-d="0" data-tex="(X^{\top}X)^{-1}"></span>; ma trận này khả nghịch khi xác định dương. Ridge cộng thêm <span class="tex" data-d="0" data-tex="\lambda I"></span> để ép nó xác định dương, ổn định số học.</li>
+<li><b>Kernel, Gaussian Process.</b> Ma trận kernel phải nửa xác định dương (điều kiện Mercer); phân rã Cholesky cũng cần xác định dương.</li>
+<li><b>RNN, mạng sâu.</b> Gradient qua nhiều bước nhân với ma trận trọng số W: trị riêng lớn hơn 1 gây bùng nổ gradient, nhỏ hơn 1 gây triệt tiêu gradient.</li>
+<li><b>Khác.</b> PageRank là vector riêng ứng với trị riêng 1; spectral clustering dùng vector riêng của ma trận Laplace đồ thị; LoRA và nén mô hình dựa trên xấp xỉ hạng thấp qua SVD.</li>
+</ul>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const W=420,fmt=x=>(Math.abs(x)<5e-4?0:x).toFixed(2),sg=x=>(x<0?'-':'+')+Math.abs(x).toFixed(2);
+const pend=new Map();let tm=null,last=0,ready=false;
+function tex(el,s,d=true){pend.set(el,[s,d]);if(!tm)tm=setTimeout(flush,Math.max(0,90-(Date.now()-last)))}
+function flush(){tm=null;last=Date.now();if(!ready)return;pend.forEach(([s,d],el)=>{try{el.replaceChildren(MathJax.tex2svg(s,{display:d}))}catch(e){el.textContent=s}});pend.clear()}
+(function w(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(()=>{document.head.appendChild(MathJax.svgStylesheet());ready=true;flush()});else setTimeout(w,100)})();
+document.querySelectorAll('.sl input').forEach(i=>i.addEventListener('input',()=>{i.nextElementSibling.textContent=(+i.value).toFixed(i.id==='t'?2:1);draw()}));
+const ctx1=$('c1').getContext('2d'),ctx2=$('c2').getContext('2d');
+function eigen(a,b,c,d){const tr=a+d,det=a*d-b*c,disc=tr*tr/4-det;if(disc<-1e-9)return{re:tr/2,im:Math.sqrt(-disc),tr,det,vs:[]};
+ const s=Math.sqrt(Math.max(disc,0)),ls=[tr/2+s,tr/2-s],vs=ls.map(l=>{let x,y;
+  if(Math.abs(b)>1e-9){x=b;y=l-a}else if(Math.abs(c)>1e-9){x=l-d;y=c}else{x=Math.abs(l-a)<1e-9?1:0;y=x?0:1}
+  const n=Math.hypot(x,y);return{l,x:x/n,y:y/n}});
+ if(Math.abs(b)<1e-9&&Math.abs(c)<1e-9){vs[0]={l:a,x:1,y:0};vs[1]={l:d,x:0,y:1}}
+ return{tr,det,vs,rep:s<1e-9}}
+function arrow(ctx,x0,y0,x1,y1,col,w=3){ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+ const ang=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-10*Math.cos(ang-.4),y1-10*Math.sin(ang-.4));ctx.lineTo(x1-10*Math.cos(ang+.4),y1-10*Math.sin(ang+.4));ctx.closePath();ctx.fill()}
+let v={x:1,y:.5},sweeping=false,phi=0.4,drag1=false;
+function draw1(){
+ const S=42,O=W/2,a=+$('a').value,b=+$('b').value,c=+$('c').value,d=+$('d').value,t=+$('t').value;
+ const M=[[1+t*(a-1),t*b],[t*c,1+t*(d-1)]],P=(x,y)=>[O+x*S,O-y*S],T=(x,y)=>P(M[0][0]*x+M[0][1]*y,M[1][0]*x+M[1][1]*y);
+ const g=ctx1;g.clearRect(0,0,W,W);g.lineWidth=1;
+ g.strokeStyle=css('--grid');g.globalAlpha=.5;
+ for(let i=-5;i<=5;i++){g.beginPath();g.moveTo(...P(i,-5));g.lineTo(...P(i,5));g.moveTo(...P(-5,i));g.lineTo(...P(5,i));g.stroke()}
+ g.globalAlpha=1;g.strokeStyle=css('--grid2');g.lineWidth=1.2;
+ for(let i=-5;i<=5;i++){g.beginPath();g.moveTo(...T(i,-5));g.lineTo(...T(i,5));g.moveTo(...T(-5,i));g.lineTo(...T(5,i));g.stroke()}
+ const E=eigen(a,b,c,d);g.setLineDash([6,5]);g.strokeStyle=css('--eg');g.lineWidth=1.8;
+ E.vs.forEach(e=>{g.beginPath();g.moveTo(...P(-6*e.x,-6*e.y));g.lineTo(...P(6*e.x,6*e.y));g.stroke()});g.setLineDash([]);
+ g.strokeStyle=css('--av');g.lineWidth=2;g.beginPath();for(let k=0;k<=64;k++){const p=k/64*2*Math.PI,q=T(Math.cos(p),Math.sin(p));k?g.lineTo(...q):g.moveTo(...q)}g.stroke();
+ g.strokeStyle=css('--v');g.globalAlpha=.5;g.beginPath();g.arc(O,O,S,0,7);g.stroke();g.globalAlpha=1;
+ const w=[M[0][0]*v.x+M[0][1]*v.y,M[1][0]*v.x+M[1][1]*v.y];
+ arrow(g,O,O,...T(v.x,v.y),css('--av'),3);arrow(g,O,O,...P(v.x,v.y),css('--v'),3);
+ g.fillStyle=css('--v');g.beginPath();g.arc(...P(v.x,v.y),7,0,7);g.fill();
+ g.fillStyle=css('--fg');g.font='13px system-ui';g.fillText('v',P(v.x,v.y)[0]+9,P(v.x,v.y)[1]-9);const pw=T(v.x,v.y);g.fillText(t===1?'Av':'Mv',pw[0]+9,pw[1]+14);
+ const nv=Math.hypot(v.x,v.y),nw=Math.hypot(...w),cr=(v.x*w[1]-v.y*w[0])/(nv*nw||1),dt=v.x*w[0]+v.y*w[1];
+ let h='',lam='';
+ if(nw<1e-6)h+='<span class="badge">Av = 0: v nằm trong nhân của A (λ = 0)</span>';
+ else if(Math.abs(cr)<.04){h+='<span class="badge ok">✅ Song song! v là vector riêng</span>';lam=String.raw`=\lambda\mathbf v,\ \lambda\approx `+fmt(dt/(nv*nv))}
+ else h+=`<span class="badge">Lệch hướng ${fmt(Math.asin(Math.max(-1,Math.min(1,cr)))*180/Math.PI)}°: chưa phải vector riêng</span>`;
+ $('badge1').innerHTML=h;const nm=t===1?String.raw`A\mathbf v`:String.raw`M\mathbf v`;
+ tex($('texV'),String.raw`\mathbf v=\begin{pmatrix}${fmt(v.x)}\\${fmt(v.y)}\end{pmatrix},\quad ${nm}=\begin{pmatrix}${fmt(w[0])}\\${fmt(w[1])}\end{pmatrix}${lam}`);
+ tex($('texA'),String.raw`A=\begin{pmatrix}${fmt(a)}&${fmt(b)}\\${fmt(c)}&${fmt(d)}\end{pmatrix}`);
+ let e=String.raw`\det(A-\lambda I)=\lambda^2${sg(-E.tr)}\lambda${sg(E.det)}=0`;
+ if(!E.vs.length)e+=String.raw`\ \Rightarrow\ \lambda=${fmt(E.re)}\pm ${fmt(E.im)}\,i\ \ (\text{không có vector riêng thực})`;
+ else{e+=String.raw`\ \Rightarrow\ `+E.vs.map((x,i)=>String.raw`\lambda_${i+1}=${fmt(x.l)}`).join(String.raw`,\ `)+String.raw`\\[4pt]`+E.vs.map((x,i)=>String.raw`\hat{\mathbf v}_${i+1}=\begin{pmatrix}${fmt(x.x)}\\${fmt(x.y)}\end{pmatrix}`).join(String.raw`,\quad `)+String.raw`,\quad \|\hat{\mathbf v}_i\|=1`;if(E.rep&&!(Math.abs(b)<1e-9&&Math.abs(c)<1e-9))e+=String.raw`\\[4pt]\text{Trị riêng kép, chỉ có một phương riêng (ma trận bị cắt)}`}
+ tex($('texE'),String.raw`\begin{gathered}${e}\end{gathered}`)}
+function pt1(ev){const r=$('c1').getBoundingClientRect(),k=W/r.width;let x=((ev.clientX-r.left)*k-W/2)/42,y=-((ev.clientY-r.top)*k-W/2)/42,n=Math.hypot(x,y);if(n>4){x*=4/n;y*=4/n}v={x,y}}
+const cv1=$('c1');cv1.addEventListener('pointerdown',e=>{drag1=true;sweeping=false;$('sweep').textContent='▶ Quét v quanh vòng tròn';cv1.setPointerCapture(e.pointerId);pt1(e);draw()});
+cv1.addEventListener('pointermove',e=>{if(drag1){pt1(e);draw()}});cv1.addEventListener('pointerup',()=>drag1=false);
+let raf;function loop(){if(!sweeping)return;const n=Math.hypot(v.x,v.y)||1;phi+=.012;v={x:n*Math.cos(phi),y:n*Math.sin(phi)};draw();raf=requestAnimationFrame(loop)}
+$('sweep').onclick=()=>{sweeping=!sweeping;$('sweep').textContent=sweeping?'⏸ Dừng':'▶ Quét v quanh vòng tròn';if(sweeping){phi=Math.atan2(v.y,v.x);if(Math.hypot(v.x,v.y)<.3)v={x:1.5,y:0};loop()}};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const q=b.dataset.p.split(',');['a','b','c','d'].forEach((k,i)=>{$(k).value=q[i];$(k).nextElementSibling.textContent=(+q[i]).toFixed(1)});draw()});
+
+let x2={x:1.5,y:.8},drag2=false;
+function draw2(){
+ const S=52,O=W/2,p=+$('p').value,q=+$('q').value,r=+$('r').value,g=ctx2,f=(x,y)=>p*x*x+2*q*x*y+r*y*y;
+ const img=g.createImageData(W,W),pos=[233,150,40],neg=[70,130,230];
+ for(let j=0;j<W;j++)for(let i=0;i<W;i++){const x=(i-O)/S,y=(O-j)/S,z=f(x,y),col=z>=0?pos:neg,al=.1+.7*Math.min(1,Math.abs(z)/8),k=(j*W+i)*4;img.data[k]=col[0];img.data[k+1]=col[1];img.data[k+2]=col[2];img.data[k+3]=al*255}
+ g.clearRect(0,0,W,W);g.putImageData(img,0,0);
+ g.strokeStyle=css('--grid2');g.lineWidth=1;g.beginPath();g.moveTo(0,O);g.lineTo(W,O);g.moveTo(O,0);g.lineTo(O,W);g.stroke();
+ const tr=p+r,det=p*r-q*q,s=Math.sqrt(((p-r)/2)**2+q*q),l1=tr/2+s,l2=tr/2-s;
+ let ex,ey;if(Math.abs(q)>1e-9){ex=q;ey=l1-p}else if(p>=r){ex=1;ey=0}else{ex=0;ey=1}const n=Math.hypot(ex,ey);ex/=n;ey/=n;
+ g.setLineDash([6,5]);g.strokeStyle=css('--eg');g.lineWidth=1.8;
+ [[ex,ey],[-ey,ex]].forEach(e=>{g.beginPath();g.moveTo(O-5*S*e[0],O+5*S*e[1]);g.lineTo(O+5*S*e[0],O-5*S*e[1]);g.stroke()});g.setLineDash([]);
+ g.fillStyle=css('--eg');g.font='13px system-ui';g.fillText('λ1='+fmt(l1),O+3.2*S*ex+6,O-3.2*S*ey);g.fillText('λ2='+fmt(l2),O-3.2*S*ey+6,O-3.2*S*ex);
+ const z=f(x2.x,x2.y);g.fillStyle=css('--v');g.strokeStyle=css('--bg');g.lineWidth=2;g.beginPath();g.arc(O+x2.x*S,O-x2.y*S,8,0,7);g.fill();g.stroke();
+ const e=1e-9;let cls,why;
+ if(l2>e){cls='Xác định dương';why='mọi trị riêng &gt; 0, nên f &gt; 0 với mọi x ≠ 0 (cái bát hướng lên).'}
+ else if(l1<-e){cls='Xác định âm';why='mọi trị riêng &lt; 0, nên f &lt; 0 với mọi x ≠ 0 (cái bát úp).'}
+ else if(l1>e&&l2<-e){cls='Không xác định';why='trị riêng trái dấu: f dương theo phương này, âm theo phương kia (yên ngựa).'}
+ else if(l1>e){cls='Nửa xác định dương';why='có trị riêng bằng 0: f ≥ 0 nhưng bằng 0 dọc một phương khác 0.'}
+ else if(l2<-e){cls='Nửa xác định âm';why='có trị riêng bằng 0: f ≤ 0 nhưng bằng 0 dọc một phương khác 0.'}
+ else{cls='Ma trận không';why='cả hai trị riêng bằng 0.'}
+ $('cls').innerHTML=`<span class="badge">${cls}</span> ${why}`;
+ tex($('texS'),String.raw`S=\begin{pmatrix}${fmt(p)}&${fmt(q)}\\${fmt(q)}&${fmt(r)}\end{pmatrix}`);
+ tex($('texF'),String.raw`f(\mathbf x)=\mathbf x^{\top}S\mathbf x=${fmt(p)}x^2${sg(2*q)}xy${sg(r)}y^2`);
+ tex($('texF2'),String.raw`\begin{gathered}\lambda_1=${fmt(l1)},\ \lambda_2=${fmt(l2)}\\[4pt]\Delta_1=p=${fmt(p)},\ \Delta_2=\det S=${fmt(det)}\\[4pt]\mathbf x=\begin{pmatrix}${fmt(x2.x)}\\${fmt(x2.y)}\end{pmatrix}\Rightarrow f(\mathbf x)=${fmt(z)}\ (${z>1e-9?String.raw`\gt 0`:z<-1e-9?String.raw`\lt 0`:'=0'})\end{gathered}`)}
+function pt2(ev){const r=$('c2').getBoundingClientRect(),k=W/r.width;x2={x:Math.max(-4,Math.min(4,((ev.clientX-r.left)*k-W/2)/52)),y:Math.max(-4,Math.min(4,-((ev.clientY-r.top)*k-W/2)/52))}}
+const cv2=$('c2');cv2.addEventListener('pointerdown',e=>{drag2=true;cv2.setPointerCapture(e.pointerId);pt2(e);draw2()});
+cv2.addEventListener('pointermove',e=>{if(drag2){pt2(e);draw2()}});cv2.addEventListener('pointerup',()=>drag2=false);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const q=b.dataset.s.split(',');['p','q','r'].forEach((k,i)=>{$(k).value=q[i];$(k).nextElementSibling.textContent=(+q[i]).toFixed(1)});draw()});
+function draw(){draw1();draw2()}
+document.querySelectorAll('.sl input').forEach(i=>i.nextElementSibling.textContent=(+i.value).toFixed(i.id==='t'?2:1));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+document.querySelectorAll('[data-tex]').forEach(el=>tex(el,el.dataset.tex,el.dataset.d!=='0'));
+draw();
+</script>
+</body>
+</html>
